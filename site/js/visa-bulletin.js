@@ -4,14 +4,21 @@
   const params = new URLSearchParams(window.location.search);
   let chart = params.get("chart") === "finalAction" ? "finalAction" : "datesForFiling";
   let bulletin = null;
+  let bulletins = [];
+  const thisMonth = model.monthOf(new Date());
 
   const sourceLine = document.getElementById("bulletin-source");
+  const staleNote = document.getElementById("bulletin-stale");
+  const switchLine = document.getElementById("bulletin-switch");
+  const chartsHeading = document.getElementById("charts-heading");
   const titleSpan = document.getElementById("bulletin-title");
   const explainer = document.getElementById("chart-explainer");
   const categorySelect = document.getElementById("check-category");
   const countrySelect = document.getElementById("check-country");
   const dateInput = document.getElementById("check-date");
   const result = document.getElementById("check-result");
+
+  const UI_END = t("ui.sentenceEnd");
 
   function link(href, text) {
     const anchor = document.createElement("a");
@@ -33,10 +40,66 @@
     sourceLine.append(checkNote(bulletin.bulletin.checkNote) + " ");
   }
 
+  // Out of date: say so clearly at the top, with a link to the official page.
+  function renderStaleNote() {
+    const stale = model.isOutOfDate(bulletin.bulletin.month, thisMonth);
+    staleNote.hidden = !stale;
+    staleNote.textContent = "";
+    if (stale) {
+      const title = document.createElement("strong");
+      title.textContent = t("visaBulletin.staleTitle");
+      staleNote.append(
+        title,
+        t("visaBulletin.staleText", {
+          shown: model.formatMonth(bulletin.bulletin.month),
+          now: model.formatMonth(thisMonth)
+        }),
+        link(SAC_CONFIG.LINKS.VISA_BULLETIN, t("visaBulletin.staleLink"))
+      );
+    }
+  }
+
+  // Next month's dates are often published early. Offer a button to look at them, and one to go back.
+  function renderSwitch() {
+    const current = model.currentBulletin(bulletins, thisMonth);
+    const next = model.nextBulletin(bulletins, thisMonth);
+    switchLine.textContent = "";
+    switchLine.hidden = !next || next === current;
+    if (switchLine.hidden) {
+      return;
+    }
+    const showingNext = bulletin === next;
+    const nextMonth = model.formatMonth(next.bulletin.month);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "text-button";
+    button.textContent = t("visaBulletin.seeMonth", {
+      month: model.formatMonth((showingNext ? current : next).bulletin.month)
+    });
+    button.addEventListener("click", function () {
+      bulletin = showingNext ? current : next;
+      result.hidden = true;
+      renderAll();
+      switchLine.querySelector("button").focus();
+    });
+    switchLine.append(
+      t(showingNext ? "visaBulletin.nextShowing" : "visaBulletin.nextReady", { month: nextMonth }), button);
+  }
+
+  function renderAll() {
+    renderSource();
+    renderStaleNote();
+    renderSwitch();
+    renderCharts();
+  }
+
   // The note in visa-bulletin.json is English. Show the translation only while the note still
   // says exactly what was translated; a changed note is shown in English until i18n.js is updated.
   function checkNote(note) {
-    return note === t("visaBulletin.checkNote", null, "en") ? t("visaBulletin.checkNote") : note;
+    const key = ["visaBulletin.checkNote", "visaBulletin.checkNoteTwice"].find(function (candidate) {
+      return note === t(candidate, null, "en");
+    });
+    return key ? t(key) : note;
   }
 
   function renderExplainer() {
@@ -44,8 +107,18 @@
     explainer.textContent = "";
     const usesThisChart = filing.family === chart && filing.employment === chart;
     const otherChart = chart === "finalAction" ? "datesForFiling" : "finalAction";
+    const month = model.formatMonth(bulletin.bulletin.month);
+    explainer.append(t("visaBulletin.explainShowing", { chart: t("visaBulletin.chartInline." + chart) }));
+    // We could not read the USCIS page ourselves for this month: say where the claim comes from.
+    if (filing.confirmedOnUscis === false) {
+      explainer.append(
+        t("visaBulletin.explainUnconfirmed", { chart: t("visaBulletin.chartInline." + filing.family), month: month }),
+        link(filing.sourceUrl, t("visaBulletin.uscisLink")),
+        UI_END
+      );
+      return;
+    }
     explainer.append(
-      t("visaBulletin.explainShowing", { chart: t("visaBulletin.chartInline." + chart) }),
       usesThisChart
         ? t("visaBulletin.explainSame")
         : t("visaBulletin.explainOther", { chart: t("visaBulletin.chartInline." + otherChart) }),
@@ -96,6 +169,7 @@
   }
 
   function renderCharts() {
+    chartsHeading.textContent = t("visaBulletin.chartsHeadingMonth", { month: model.formatMonth(bulletin.bulletin.month) });
     document.querySelectorAll("[data-chart]").forEach(function (anchor) {
       if (anchor.dataset.chart === chart) {
         anchor.setAttribute("aria-current", "page");
@@ -198,10 +272,10 @@
       return response.json();
     })
     .then(function (data) {
-      bulletin = data;
-      renderSource();
+      bulletins = data.bulletins;
+      bulletin = model.currentBulletin(bulletins, thisMonth);
       fillSelects();
-      renderCharts();
+      renderAll();
     })
     .catch(function () {
       sourceLine.textContent = t("visaBulletin.loadError");

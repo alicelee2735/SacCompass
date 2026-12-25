@@ -98,7 +98,43 @@
     return value > today ? "future" : "ok";
   }
 
+  // "2027-01" for a Date, in the reader's own time zone.
+  function monthOf(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+  }
+
+  // The file can hold more than one month. Show the newest bulletin that has already started,
+  // so January's dates can be entered in December and appear on January 1 by themselves.
+  // If none has started yet, show the earliest one.
+  function currentBulletin(bulletins, thisMonth) {
+    const sorted = bulletins.slice().sort(function (first, second) {
+      return first.bulletin.month < second.bulletin.month ? -1 : 1;
+    });
+    const started = sorted.filter(function (item) {
+      return item.bulletin.month <= thisMonth;
+    });
+    return started.length ? started[started.length - 1] : sorted[0];
+  }
+
+  // The bulletin after the current one, when it is already in the file.
+  function nextBulletin(bulletins, thisMonth) {
+    return bulletins.filter(function (item) {
+      return item.bulletin.month > thisMonth;
+    }).sort(function (first, second) {
+      return first.bulletin.month < second.bulletin.month ? -1 : 1;
+    })[0] || null;
+  }
+
+  // True when the newest dates we have are for a month that is over.
+  function isOutOfDate(bulletinMonth, thisMonth) {
+    return bulletinMonth < thisMonth;
+  }
+
   window.SacBulletin = Object.freeze({
+    monthOf: monthOf,
+    currentBulletin: currentBulletin,
+    nextBulletin: nextBulletin,
+    isOutOfDate: isOutOfDate,
     COUNTRIES: COUNTRIES,
     CATEGORIES: CATEGORIES,
     CHART_LABELS: CHART_LABELS,
