@@ -5,7 +5,7 @@ A new session can start here. Branch: `finish-saccompass`. **Nothing is pushed, 
 ## Done
 
 - Git check: the folder matched GitHub (`main` at 914853d) before work started.
-- **Phase 1, listings.** All 21 published providers rechecked. Phone numbers added. 27 new listings added as hidden (`reviewed: false`). See `REVIEW.md`.
+- **Phase 1, listings.** All 21 published providers rechecked. Phone numbers added. 27 new listings added. See `REVIEW.md`.
 
 - **Phase 2, usability.** Call, directions and website buttons first on each provider page. Call link on every result. Search is always visible on phones and understands everyday words and small typos (edit the words in `site/js/search-words.js`). All seven counties are listed, with an honest note where there is no legal office. When nothing matches, the page offers a looser search. Print button and print layout. The phone menu is gone: the three main links are always visible.
 - **Phase 3, Visa Bulletin.** January 2027 is entered and matched against the official PDF (30 rows, 0 differences, on top of two earlier readings). The page shows an "out of date" message by itself when the month is over. Steps for each month: `MONTHLY-UPDATE.md`.
@@ -44,13 +44,20 @@ Turn them on after these three are settled: the listings in `REVIEW.md`, the leg
 - The street map picture. The test computer cannot reach OpenStreetMap. The pins do show.
 - Links to other websites were read one by one during research, but some sites block automatic checks. Click the State Bar, DOJ and travel.state.gov links once yourself.
 
+### After her review (December 24, 2026)
+
+- She approved all 27 new listings. All 48 are now switched on.
+- World Relief: Pashto, Dari, Russian and Ukrainian are back, found on another page of its site. El Dorado Adult Education: "free" confirmed on its class page.
+- Latino Leadership Council shows its website but no phone. Its site has none, and two other pages give two different numbers. The test now asks for a phone or a website.
+- Still open: licenses for Wilner, Yasrebi and Mendoza (`REVIEW.md`, part 3).
+
 ## Next
 
 - Alessandra reviews. Then publish only when she says so.
 
 ## Decisions
 
-- New listings stay hidden until Alessandra ticks them in `REVIEW.md`.
+- New listings stay hidden until Alessandra approves them.
 - Rows she deleted from her review sheet were not brought back.
 - Unknown languages, cost and phone are `null`. The page then says it is not listed.
 - Legal aid offices that do not mention immigration (LSNC Woodland and Auburn) are listed as community help.
@@ -70,8 +77,7 @@ Turn them on after these three are settled: the listings in `REVIEW.md`, the leg
 
 ## What needs Alessandra
 
-- Say yes before anything is pushed or published.
-- Tick `REVIEW.md`.
+- Say yes before anything is published. The branch is on GitHub for a preview only.
 - Check lawyer licenses on the State Bar site (list in `REVIEW.md`, part 3).
 - Open https://www.uscis.gov/visabulletininfo and confirm the January 2027 chart (step 5 in `MONTHLY-UPDATE.md`).
 - Show `LEGAL-REVIEW.md` to an attorney. Change the effective date on Privacy and Terms (key `legal.effective` in `i18n.js`) to the day you publish.

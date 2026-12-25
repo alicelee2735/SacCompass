@@ -85,7 +85,9 @@
           model.directionsLink({ address: null }) === "");
         const badPhones = everyone.filter(function (p) { return p.phone !== null && !/^\d{3}-\d{3}-\d{4}$/.test(p.phone); });
         assert("every phone in providers.json reads 916-555-0100, or is null" + badPhones.map(function (p) { return " " + p.id; }), badPhones.length === 0);
-        assert("every published provider has a phone", everyone.every(function (p) { return !p.reviewed || model.phoneLink(p.phone); }));
+        assert("every published provider has a phone or a website", everyone.every(function (p) {
+          return !p.reviewed || model.phoneLink(p.phone) || /^https:\/\//.test(p.website);
+        }));
         assert("ids are unique", new Set(everyone.map(function (p) { return p.id; })).size === everyone.length);
 
         // ---------- Every filter alone and in pairs ----------
