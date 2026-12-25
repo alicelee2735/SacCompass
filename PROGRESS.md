@@ -54,7 +54,7 @@ Turn them on after these three are settled: the listings in `REVIEW.md`, the leg
 
 ## Next
 
-- Alessandra reviews. Then publish only when she says so.
+- Published on December 25, 2026, with her OK. Legal pages are dated the same day. Next: the list below, then the 30-day plan in `launch/PLAN.md`.
 
 ## Decisions
 
@@ -78,10 +78,9 @@ Turn them on after these three are settled: the listings in `REVIEW.md`, the leg
 
 ## What needs Alessandra
 
-- Say yes before anything is published. The branch is on GitHub for a preview only.
 - Check lawyer licenses on the State Bar site (list in `REVIEW.md`, part 3).
 - Open https://www.uscis.gov/visabulletininfo and confirm the January 2027 chart (step 5 in `MONTHLY-UPDATE.md`).
-- Show `LEGAL-REVIEW.md` to an attorney. Change the effective date on Privacy and Terms (key `legal.effective` in `i18n.js`) to the day you publish.
+- Show `LEGAL-REVIEW.md` to an attorney. If the text changes, change the date too (key `legal.effective` in `i18n.js`).
 - Find a native Spanish speaker and a native Chinese speaker to read the two review lists.
 - Decide on the web address (`launch/DOMAIN.md`).
 - **Send a test message to cli@immimap.org.** It stops working if the immimap.org domain lapses.
