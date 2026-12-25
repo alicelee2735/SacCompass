@@ -158,6 +158,8 @@ const SAC_STRINGS = {
   "language.Somali": { en: "Somali", "zh-Hans": "索马里语" },
   "language.Urdu": { en: "Urdu", "zh-Hans": "乌尔都语" },
   "language.Punjabi": { en: "Punjabi", "zh-Hans": "旁遮普语" },
+  "language.Lao": { en: "Lao", "zh-Hans": "老挝语" },
+  "language.Hmong": { en: "Hmong", "zh-Hans": "苗语" },
   "language.Chinese": { en: "Chinese", "zh-Hans": "中文", note: "The provider says only \"Chinese\", not which dialect." },
   "language.Dari": { en: "Dari", "zh-Hans": "达利语" },
   "language.Pashto": { en: "Pashto", "zh-Hans": "普什图语" },
