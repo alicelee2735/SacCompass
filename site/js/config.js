@@ -5,9 +5,13 @@ const SAC_CONFIG = {
   PAGE_SIZE: 10,
   // Public contact address for error reports. Leave empty to hide the report link.
   CONTACT_EMAIL: "cli@immimap.org",
-  // VERIFY THESE TWO LINKS BY CLICKING THEM before publishing; they were not checked automatically.
+  // Languages a native speaker has read and approved. Until a language is true here,
+  // its pages show a small note in the footer asking people to report mistakes.
+  TRANSLATIONS_CHECKED: { "es": false, "zh-Hans": false },
+  // VERIFY THESE LINKS BY CLICKING THEM before publishing; they were not checked automatically.
   LINKS: {
     STATE_BAR_SEARCH: "https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch",
-    DOJ_ROSTER: "https://www.justice.gov/eoir/recognition-accreditation-roster-reports"
+    DOJ_ROSTER: "https://www.justice.gov/eoir/recognition-accreditation-roster-reports",
+    VISA_BULLETIN: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"
   }
 };

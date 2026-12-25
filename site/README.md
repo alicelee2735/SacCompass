@@ -17,18 +17,21 @@ Then visit `http://localhost:8000`. Do not double-click `index.html`: the homepa
 - `index.html` — homepage.
 - `directory.html` — searchable provider directory.
 - `css/styles.css` — layout, colors, typography, and responsive styles.
-- `js/config.js` — site settings: the unreviewed-provider switch, page size, contact email and two verification links.
-- `js/site.js` — shared header, footer, notice, and mobile menu.
-- `js/i18n.js` — translation layer: every interface string in English and Simplified Chinese, language choice (`?hl=zh-Hans` or `?hl=en`, then the saved choice, then English), and Chinese date formatting. Load it before the other scripts. Mark static HTML with `data-i18n`, `data-i18n-html` or `data-i18n-attr`.
+- `js/config.js` — site settings: the unreviewed-provider switch, page size, contact email, official links, and which translations a native speaker has checked.
+- `js/site.js` — shared header, footer and language links.
+- `js/i18n.js` — translation layer: every interface string in English, Spanish (`es`) and Simplified Chinese (`zh-Hans`), language choice (`?hl=es`, `?hl=zh-Hans` or `?hl=en`, then the saved choice, then English), and date formatting. Load it before the other scripts. Mark static HTML with `data-i18n`, `data-i18n-html` or `data-i18n-attr`.
 - `js/labels.js` — service, cost, provider, and credential display labels (the words come from `i18n.js`).
-- `js/directory-model.js` — provider filtering and URL helper functions.
+- `js/search-words.js` — everyday words for the search box ("lawyer", "green card", "gratis") and the tags each one finds. Add words here.
+- `js/directory-model.js` — provider filtering, search (known words and small typos) and URL helper functions.
 - `js/directory.js` — directory filters, results, and URL updates.
 - `js/map.js` — lazy map setup and provider markers.
 - `js/provider.js` — provider details page.
 - `js/home.js` — homepage provider counts.
 - `vendor/leaflet/` — local Leaflet files used by the directory map.
 - `provider.html` — provider details and source information.
-- `about.html` and `js/about.js` — about page: how listings work, privacy, and the report-a-problem contact line (from `CONTACT_EMAIL`).
+- `about.html` and `js/about.js` — about page: how listings work and the report-a-problem contact line (from `CONTACT_EMAIL`).
+- `privacy.html`, `terms.html`, `accessibility.html`, `for-providers.html` — text pages. The words are in `i18n.js` and, in English, also in the HTML. Change both. The English version of the legal pages is the official one.
+- `data/visa-bulletin.json` — Visa Bulletin dates, one block per month. See `MONTHLY-UPDATE.md` at the repository root.
 - `404.html` and `js/not-found.js` — page shown for any unknown address.
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — site icons; `og-image.png` — the picture shown when someone shares a link.
 - `robots.txt` and `sitemap.xml` — tell search engines which pages exist. Add new public pages to `sitemap.xml`.
@@ -43,7 +46,10 @@ The review page and the browser tests live outside this folder, in `tools/` at t
 - `tools/tests/directory-tests.html` — browser-run tests for directory model behavior.
 - `tools/tests/visa-bulletin-tests.html` — browser-run tests for the Visa Bulletin model and data.
 - `tools/tests/i18n-tests.html` — browser-run tests for the translation layer, and a check that the English in `i18n.js` matches the HTML.
-- `tools/translations/zh-Hans-review.csv` — every English string with its Chinese translation, for review. Rebuild it after changing `i18n.js` with `node tools/translations/export-review-csv.js` (from the repository root).
+- `tools/tests/search-tests.html` — browser-run tests for search words, typos, phone links, and every filter alone and in pairs.
+- `tools/tests/page-tests.html` — opens every page in three languages, checks links and presses the buttons. Takes about 20 seconds.
+- `tools/go-public.js` — turns search engines on. Read the top of the file first.
+- `tools/translations/es-review.csv` and `zh-Hans-review.csv` — every English string with its translation, for review. Rebuild it after changing `i18n.js` with `node tools/translations/export-review-csv.js` (from the repository root).
 
 To use them, run this command from the repository root (one level above `site`), not from `site`:
 
@@ -66,9 +72,10 @@ Edit `data/providers.json` with a text editor. It has a top-level `schemaVersion
 - `lastVerified`: date the record was last checked (`YYYY-MM-DD`).
 - `sourceUrl`: the provider-owned page that supports the listing.
 - `website`: website URL or `null`.
+- `phone`: the number people should call, written `916-555-0100`, or `null`. Put a second number in `description`.
 - `address`: street address or `null`; `city` and `state`: office location.
 - `county`: the office's county, one of the keys in `COUNTY_LABELS` in `js/labels.js` (Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, Nevada). Unincorporated places such as Arden-Arcade use their county.
-- `lat` and `lng`: numeric office coordinates.
+- `lat` and `lng`: numeric office coordinates, or `null` when there is no public street address. Then the listing is on the list but not on the map.
 - `services`: service tags. Legal help uses the keys under `service.` in `js/i18n.js` (Citizenship, Family, Asylum, DACA, Removal Defense, Humanitarian Relief, Work Visas); community help uses the keys under `communityService.` (Refugee and newcomer support, Education, Health, Mental health, Family and youth, Jobs, Housing, Food, Safety and abuse support, Referrals). `cost`: `free`, `low_cost`, `paid`, or `null`.
 - `languages`: language names.
 - `serviceAreaNote`: source catchment note or `null`.
@@ -79,7 +86,7 @@ Fill fields only with what the provider's own pages state. Keep `services` and `
 
 ## How to rename a category
 
-Edit the display name and description in `js/labels.js`. Also update the matching fallback text in `index.html`. Keep the service data tag and directory URLs unchanged.
+Edit the display name and description in `js/i18n.js`, in all three languages. Also update the matching fallback text in `index.html`. Keep the service data tag and directory URLs unchanged.
 
 ## Development visibility switch
 
@@ -99,7 +106,7 @@ Change `PAGE_SIZE` in `js/config.js`. Set it to a very large number (for example
 
 ## Privacy note
 
-The map loads images from OpenStreetMap only when someone opens the Map view. This reveals that visitor's IP address to the OpenStreetMap tile server.
+The map loads images from OpenStreetMap only when someone opens the Map view. This reveals that visitor's IP address to the OpenStreetMap tile server. Words typed in the search box stay after a `#` in the address, so they are never sent to the web host. Everything the site stores or contacts is on `privacy.html`; keep it true.
 
 ## Reviewing a provider
 
@@ -118,14 +125,14 @@ Review the provider's own website before changing its record in `data/providers.
 
 - Keep `SHOW_UNREVIEWED` set to `false` in `js/config.js` unless you want unreviewed records shown.
 - Check that every new or changed record in `data/providers.json` has `reviewed`, `lastVerified` and `sourceUrl`, and that each claim (cost, services, languages) is stated on the provider's own pages.
-- The whole site sends `X-Robots-Tag: noindex` (set in `vercel.json`), so search engines do not list it. Remove that header and add a `Sitemap:` line back to `robots.txt` once the permanent domain is connected.
+- The whole site sends `X-Robots-Tag: noindex` (set in `vercel.json`), so search engines do not list it. `node tools/go-public.js` removes that header and restores the `Sitemap:` line. Run it only when the listings, legal pages and web address are settled.
 - Have an immigration attorney or legal aid organization read the homepage "Who can give immigration legal advice?" panel and each provider description.
 
 ## Old ImmiMap addresses
 
 `vercel.json` (at the repository root) has `redirects` that send addresses from the old ImmiMap site, such as `/map` or `/zh/visa-bulletin`, to the closest new page. They are temporary redirects (`"permanent": false`) so they can be changed later. `/admin` and `/dashboard` are not redirected and show the 404 page.
 
-`vercel.json` also sends security `headers` with every page, including `X-Robots-Tag: noindex`. The Content-Security-Policy lets the site load only its own files, plus map images from `tile.openstreetmap.org`. If you add anything from another site (for example Google Analytics, or a web font from Google Fonts), add that site to the policy too, or the browser will block it. Change the About page's privacy text at the same time.
+`vercel.json` also sends security `headers` with every page, including `X-Robots-Tag: noindex`. The Content-Security-Policy lets the site load only its own files, plus map images from `tile.openstreetmap.org`. If you add anything from another site (for example Google Analytics, or a web font from Google Fonts), add that site to the policy too, or the browser will block it. Change `privacy.html` at the same time. SacCompass uses no analytics or trackers, and the privacy page promises that.
 
 ## Publish as a static site
 

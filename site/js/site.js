@@ -6,6 +6,7 @@ const SITE_TEXT = SacI18n.group("site");
 // which the directory uses for its language filter); i18n.js reads it and remembers the choice.
 const SITE_LANGUAGES = [
   { code: "en", name: "English" },
+  { code: "es", name: "Español" },
   { code: "zh-Hans", name: "简体中文" }
 ];
 
@@ -18,16 +19,16 @@ const SITE_LANGUAGES = [
   }
 
   // Link to the same page in another language, keeping other query values (such as a provider id
-  // or directory filters). English also gets ?hl=en, so it replaces a saved Chinese choice.
+  // or directory filters). English also gets ?hl=en, so it replaces a saved Spanish or Chinese choice.
   // The full path is used (not just the file name) so the 404 page, which has <base href="/">,
   // links back to the same missing address instead of a different one.
   function languageHref(code) {
     const params = new URLSearchParams(window.location.search);
     params.set("hl", code);
-    return window.location.pathname + "?" + params.toString().replace(/\+/g, "%20");
+    return window.location.pathname + "?" + params.toString().replace(/\+/g, "%20") + window.location.hash;
   }
 
-  // Internal link in the reader's language (adds ?hl=zh-Hans when Chinese is active).
+  // Internal link in the reader's language (adds ?hl=es or ?hl=zh-Hans when needed).
   const link = SacI18n.href;
   const activeLanguage = SacI18n.lang;
   const languageLinks = SITE_LANGUAGES.map(function (language) {
@@ -43,7 +44,6 @@ const SITE_LANGUAGES = [
         <nav class="language-switch" aria-label="${SITE_TEXT.languageNavigation}">
           <ul>${languageLinks}</ul>
         </nav>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">${SITE_TEXT.menu}</button>
         <nav class="site-nav" id="primary-navigation" aria-label="${SITE_TEXT.mainNavigation}">
           <ul>
             <li><a href="${link("directory.html")}"${current("directory.html")}>${SITE_TEXT.findHelp}</a></li>
@@ -55,22 +55,40 @@ const SITE_LANGUAGES = [
     </div>
   `;
 
+  // Spanish and Chinese pages say when their translation has not been checked yet.
+  const needsCheck = activeLanguage !== "en" && SAC_CONFIG.TRANSLATIONS_CHECKED[activeLanguage] !== true;
+  const translationNote = needsCheck
+    ? '<p class="footer-disclaimer muted">' + SITE_TEXT.translationNote.replace("{email}",
+      '<a href="mailto:' + SAC_CONFIG.CONTACT_EMAIL + '">' + SAC_CONFIG.CONTACT_EMAIL + "</a>") + "</p>"
+    : "";
+
   const footer = document.getElementById("site-footer");
   footer.innerHTML = `
     <div class="site-footer">
       <div class="container footer-inner">
         <p class="footer-disclaimer">${SITE_TEXT.disclaimer}</p>
+        ${translationNote}
         <nav aria-label="${SITE_TEXT.footerNavigation}">
           <ul class="footer-links">
             <li><a href="${link("index.html")}">${SITE_TEXT.home}</a></li>
             <li><a href="${link("directory.html")}">${SITE_TEXT.findHelp}</a></li>
             <li><a href="${link("visa-bulletin.html")}">${SITE_TEXT.visaBulletin}</a></li>
             <li><a href="${link("about.html")}">${SITE_TEXT.about}</a></li>
+            <li><a href="${link("for-providers.html")}">${SITE_TEXT.forProviders}</a></li>
+            <li><a href="${link("privacy.html")}">${SITE_TEXT.privacy}</a></li>
+            <li><a href="${link("terms.html")}">${SITE_TEXT.terms}</a></li>
+            <li><a href="${link("accessibility.html")}">${SITE_TEXT.accessibility}</a></li>
           </ul>
         </nav>
       </div>
     </div>
   `;
+
+  // Contact links in the page text use the address from config.js, so it only has to change in one place.
+  document.querySelectorAll("a.contact-email").forEach(function (contactLink) {
+    contactLink.href = "mailto:" + SAC_CONFIG.CONTACT_EMAIL;
+    contactLink.textContent = SAC_CONFIG.CONTACT_EMAIL;
+  });
 
   // The directory changes its URL as filters change, so build the language link when it is clicked.
   header.querySelectorAll(".language-switch a").forEach(function (languageLink) {
@@ -83,32 +101,4 @@ const SITE_LANGUAGES = [
   if (skipLink) {
     skipLink.textContent = SITE_TEXT.skipTo;
   }
-
-  // Mobile menu: the button shows and hides the main navigation below the bar.
-  const menuButton = header.querySelector(".menu-button");
-  const navigation = header.querySelector(".site-nav");
-
-  function closeMenu() {
-    menuButton.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
-  }
-
-  menuButton.addEventListener("click", function () {
-    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    navigation.classList.toggle("is-open", !isOpen);
-  });
-
-  navigation.addEventListener("click", function (event) {
-    if (event.target.closest("a")) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      menuButton.focus();
-    }
-  });
 })();

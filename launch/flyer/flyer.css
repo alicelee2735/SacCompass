@@ -1,0 +1,25 @@
+@font-face { font-family: "Public Sans"; font-weight: 400; src: url("../../site/fonts/public-sans-latin-400-normal.woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 700; src: url("../../site/fonts/public-sans-latin-700-normal.woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 800; src: url("../../site/fonts/public-sans-latin-800-normal.woff2"); }
+
+@page { size: letter; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #1B1F24; font: 13.5pt/1.4 "Public Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+
+.sheet { width: 8.5in; height: 11in; break-after: page; }
+.flyer { display: flex; gap: 0.4in; height: 5.5in; padding: 0.5in; }
+.flyer:first-child { border-bottom: 1px dashed #8A9099; } /* cut here */
+
+.words { flex: 1; display: flex; flex-direction: column; }
+.name { margin: 0 0 0.12in; color: #1D4E89; font-size: 17pt; font-weight: 800; }
+h1 { margin: 0 0 0.12in; font-size: 26pt; font-weight: 800; line-height: 1.1; }
+.lead { margin: 0 0 0.12in; font-size: 15pt; }
+ul { margin: 0; padding-left: 0.22in; }
+li { margin-bottom: 0.06in; }
+.free { margin: 0.1in 0 0; font-weight: 700; }
+.note { margin: auto 0 0; padding-top: 0.08in; font-size: 9.5pt; }
+
+.code { width: 2.35in; align-self: center; text-align: center; }
+.code img { display: block; width: 2.35in; }
+.code p { margin: 0.08in 0 0; }
+.code .address { margin-top: 0; font-weight: 700; font-size: 13pt; white-space: nowrap; }

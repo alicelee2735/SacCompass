@@ -158,6 +158,7 @@ a:focus-visible {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+input[type="date"]:focus-within, /* Keeps the ring while the calendar icon inside the box has focus. */
 [tabindex]:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 0;
@@ -306,18 +307,6 @@ select:focus-visible,
   text-underline-offset: 4px;
 }
 
-.menu-button {
-  display: none;
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 1px solid #FFFFFF;
-  border-radius: var(--radius);
-  background: transparent;
-  color: #FFFFFF;
-  cursor: pointer;
-  font-weight: 600;
-}
-
 /* Footer: disclaimer and plain links on a stone band. */
 .site-footer {
   margin-top: 0;
@@ -327,10 +316,8 @@ select:focus-visible,
 }
 
 .footer-inner {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px 48px;
+  display: grid;
+  gap: 16px;
 }
 
 .footer-disclaimer {
@@ -613,8 +600,23 @@ input[type="checkbox"] {
   margin: 0;
 }
 
+/* Call and Website: what people do next, so they are easy to tap. */
+.provider-row-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.provider-row-contact a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
 .provider-row-status {
-  margin: 12px 0 0;
+  margin: 4px 0 0;
   font-size: 0.9375rem;
 }
 
@@ -703,7 +705,11 @@ input[type="checkbox"] {
 }
 
 .filter-search {
-  padding-block: 16px;
+  padding-bottom: 16px;
+}
+
+.filter-search .filter-note {
+  margin: 6px 0 0;
 }
 
 .filter-search label,
@@ -735,14 +741,9 @@ input[type="checkbox"] {
   clear: left;
 }
 
-/* "Kind of help" sits first, right under the panel's top rule, so it needs no rule of its own.
-   The search box below it gets the hairline instead. */
+/* "Kind of help" sits first, right under the panel's top rule, so it needs no rule of its own. */
 .filter-group-kind {
   border-top: 0;
-}
-
-.filter-group-kind + .filter-search {
-  border-top: 1px solid var(--line);
 }
 
 .filter-group[hidden] {
@@ -966,6 +967,26 @@ input[type="checkbox"] {
   margin-bottom: 8px;
 }
 
+/* A chosen county with no legal office: a plain note with where to look instead. */
+.county-note {
+  margin: 16px 0 0;
+}
+
+.county-note[hidden] {
+  display: none;
+}
+
+.county-note ul,
+.relax-list {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.county-note li,
+.relax-list li {
+  margin-bottom: 4px;
+}
+
 .map-reset {
   margin-top: 4px;
 }
@@ -1171,8 +1192,7 @@ input[type="checkbox"] {
 
 .provider-credential p,
 .provider-description,
-.provider-section p,
-.provider-website-action p {
+.provider-section p {
   margin-bottom: 8px;
 }
 
@@ -1235,8 +1255,24 @@ input[type="checkbox"] {
   border-bottom: 1px solid var(--line);
 }
 
-.provider-website-action {
+/* Call, directions and website, first thing under the name. */
+.provider-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.provider-actions .button {
+  min-height: 48px;
+}
+
+.provider-print {
   margin-top: 24px;
+}
+
+.print-only {
+  display: none;
 }
 
 .provider-disclaimer {
@@ -1418,6 +1454,17 @@ input[type="checkbox"] {
   font-weight: 700;
 }
 
+.bulletin-switch {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.bulletin-switch[hidden],
+.caution-note[hidden],
+.table-hint {
+  display: none;
+}
+
 .bulletin-help ul {
   max-width: 68ch;
   padding-left: 20px;
@@ -1473,39 +1520,50 @@ input[type="checkbox"] {
   }
 }
 
-/* Phones: the main links move into a menu below the bar. */
+/* Phones: the three main links sit in their own row under the name, always visible (no menu to open). */
 @media (max-width: 767px) {
   .header-inner {
     column-gap: 16px;
   }
 
-  .menu-button {
-    display: inline-flex;
-    align-items: center;
-    order: 4;
-  }
-
   .site-nav {
-    display: none;
-    order: 5;
+    order: 4;
     width: 100%;
-    padding-bottom: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.35);
   }
 
-  .site-nav.is-open {
-    display: block;
-  }
-
   .site-nav ul {
-    display: block;
+    gap: 0 16px;
+    font-size: 0.9375rem;
   }
 
   .site-nav a {
     display: flex;
     min-height: 44px;
     align-items: center;
-    width: fit-content;
+  }
+
+  /* Visa Bulletin on a phone: the category stays put while the country columns slide. */
+  .table-hint {
+    display: block;
+  }
+
+  .bulletin-table {
+    min-width: 640px;
+  }
+
+  .bulletin-table th:first-child {
+    position: sticky;
+    left: 0;
+    width: 9.5rem;
+    min-width: 9.5rem;
+    padding-left: 0;
+    border-right: 1px solid var(--line);
+    background: var(--page);
+  }
+
+  .bulletin-table .category-code {
+    display: block;
   }
 
   .band {
@@ -1514,10 +1572,6 @@ input[type="checkbox"] {
 
   .service-list {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .footer-inner {
-    flex-direction: column;
   }
 
   .provider-fact {
@@ -1538,6 +1592,11 @@ input[type="checkbox"] {
     width: 100%;
   }
 
+  /* Full-width buttons stacked for the thumb: call first. */
+  .provider-actions {
+    flex-direction: column;
+  }
+
   .home-layout,
   .directory-page {
     padding-top: 28px;
@@ -1553,8 +1612,7 @@ input[type="checkbox"] {
   }
 }
 
-/* Very small phones (320px): tighten the header so the wordmark, language switch and
-   Menu button stay on one line (the Chinese name 沙城指南针 fits; the English one still wraps). */
+/* Very small phones: tighten the header so the name and the languages stay on one line. */
 @media (max-width: 374px) {
   .header-inner {
     column-gap: 12px;
@@ -1570,10 +1628,6 @@ input[type="checkbox"] {
 
   .language-switch ul {
     gap: 4px 12px;
-  }
-
-  .menu-button {
-    padding-inline: 10px;
   }
 }
 
@@ -1620,9 +1674,8 @@ input[type="checkbox"] {
     text-align: center;
   }
 
-  /* Website links in result rows and on the provider page: a taller tap area
+  /* Links in the facts list on the provider page: a taller tap area
      that does not move the text (the negative margin cancels the padding). */
-  .provider-row-facts dd > a,
   .provider-fact dd > a {
     display: inline-block;
     padding-block: 12px;
@@ -1636,16 +1689,10 @@ input[type="checkbox"] {
   }
 }
 
-/* Very narrow phones: stack the fact labels above their values. */
+/* Narrow phones: a slimmer label column keeps each result short. */
 @media (max-width: 420px) {
   .provider-row-facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .provider-row-facts dt {
-    margin-top: 6px;
-    font-weight: 600;
+    grid-template-columns: 5.5em minmax(0, 1fr);
   }
 }
 
@@ -1663,4 +1710,89 @@ input[type="checkbox"] {
 .not-found-page {
   padding-top: clamp(32px, 4vw, 48px);
   padding-bottom: 48px;
+}
+
+/* Privacy, terms, accessibility and provider pages: one comfortable reading column. */
+.text-page {
+  max-width: 820px;
+}
+
+.text-page .section,
+.about-page .section + .section {
+  margin-top: 32px;
+}
+
+.text-page li {
+  max-width: 68ch;
+  margin-bottom: 8px;
+}
+
+/* Paper: only the provider's details, in black on white, on one page where possible. */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .provider-back-link,
+  .provider-actions,
+  .provider-print,
+  .provider-report-link,
+  .provider-original-note {
+    display: none;
+  }
+
+  .print-only {
+    display: block;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #000000;
+  }
+
+  body {
+    color: #000000;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  .container,
+  .provider-reading-column {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .provider-page {
+    padding: 0;
+  }
+
+  .provider-credential,
+  .provider-section {
+    margin: 10px 0 0;
+    break-inside: avoid;
+  }
+
+  .provider-credential {
+    padding: 8px 12px;
+    border: 1px solid #000000;
+    background: none;
+  }
+
+  .provider-fact {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    padding-block: 4px;
+  }
+
+  .provider-section h2 {
+    padding-bottom: 4px;
+    font-size: 13pt;
+  }
+
+  .provider-service-list li {
+    padding-block: 2px;
+    border: 0;
+  }
 }

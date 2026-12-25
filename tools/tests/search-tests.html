@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search, phone and filter tests</title>
+    <script>
+      // These tests read English, whatever language this browser saved earlier.
+      try { window.savedLanguageBeforeTests = localStorage.getItem("sacLanguage"); localStorage.removeItem("sacLanguage"); } catch (error) {}
+    </script>
+    <script defer src="../../site/js/i18n.js"></script>
+    <script defer src="../../site/js/config.js"></script>
+    <script defer src="../../site/js/labels.js"></script>
+    <script defer src="../../site/js/search-words.js"></script>
+    <script defer src="../../site/js/directory-model.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", async function () {
+        const model = window.SacDirectory;
+        const results = document.getElementById("test-results");
+        let passed = 0;
+        let failed = 0;
+
+        function assert(name, condition) {
+          const item = document.createElement("li");
+          item.textContent = (condition ? "PASS: " : "FAIL: ") + name;
+          results.appendChild(item);
+          if (condition) { passed += 1; } else { failed += 1; }
+        }
+
+        const everyone = (await (await fetch("../../site/data/providers.json")).json()).providers;
+        // Treat every listing as reviewed, so the tests also cover listings that are still hidden.
+        const providers = everyone.map(function (provider) { return Object.assign({}, provider, { reviewed: true }); });
+        const none = { q: "", kind: [], service: [], cost: [], lang: [], type: [], county: [] };
+        const find = function (query) { return model.filterProviders(providers, Object.assign({}, none, { q: query })); };
+        const same = function (first, second) {
+          return first.map(function (p) { return p.id; }).join() === second.map(function (p) { return p.id; }).join();
+        };
+        const by = function (filters) { return model.filterProviders(providers, Object.assign({}, none, filters)); };
+
+        // ---------- Everyday words ----------
+        const legal = by({ kind: ["legal"] });
+        const removal = by({ service: ["Removal Defense"] });
+        const greenCard = by({ service: ["Family", "Work Visas"] });
+        const freeOnes = by({ cost: ["free"] });
+        assert("“lawyer” shows all legal help", same(find("lawyer"), legal));
+        assert("“green card” shows family and work immigration help", same(find("green card"), greenCard));
+        assert("“deportation” shows deportation defense", same(find("deportation"), removal));
+        assert("“free” shows free help", same(find("free"), freeOnes));
+        assert("“free lawyer” needs both", same(find("free lawyer"), by({ cost: ["free"], kind: ["legal"] })) && find("free lawyer").length > 0);
+        assert("small words are skipped: “I need help with a green card”", same(find("I need help with a green card"), greenCard));
+        assert("“english class” shows education, not every English speaker", same(find("english class"), by({ service: ["Education"] })));
+        assert("“spanish lawyer” needs the language too", same(find("spanish lawyer"), by({ kind: ["legal"], lang: ["Spanish"] })));
+        assert("a word being typed already works: “depor”", same(find("depor"), removal));
+        assert("a town with no listing shows its county: “rocklin”", same(find("rocklin"), by({ county: ["Placer"] })));
+
+        // ---------- Typos ----------
+        [["lawer", "lawyer"], ["laywer", "lawyer"], ["deportaton", "deportation"], ["asylm", "asylum"], ["citizinship", "citizenship"],
+          ["imigration", "immigration"], ["grean card", "green card"], ["sacremento", "sacramento"], ["spansh", "spanish"], ["rosevile", "roseville"]
+        ].forEach(function (pair) {
+          assert("typo “" + pair[0] + "” works like “" + pair[1] + "”",
+            find(pair[0]).length > 0 && same(find(pair[0]), find(pair[1])));
+        });
+        assert("nonsense finds nothing", find("zzzzqqq").length === 0);
+        assert("a real word plus nonsense finds nothing", find("lawyer zzzzqqq").length === 0);
+
+        // ---------- Spanish and Chinese words ----------
+        assert("“abogado” and “律师” mean lawyer", same(find("abogado"), legal) && same(find("律师"), legal));
+        assert("“abogado gratis” means a free lawyer", same(find("abogado gratis"), find("free lawyer")));
+        assert("“免费律师” (no space) means a free lawyer", same(find("免费律师"), find("free lawyer")));
+        assert("“我需要绿卡” finds green card help", same(find("我需要绿卡"), greenCard));
+        assert("accents are optional: “deportacion”", same(find("deportacion"), removal) && same(find("deportación"), removal));
+        assert("every tag in search-words.js is real", SEARCH_WORDS.every(function (entry) {
+          return Object.keys(entry.find).every(function (key) {
+            const known = { kind: HELP_TYPE_LABELS, service: SERVICE_LABELS, cost: COST_LABELS, county: COUNTY_LABELS }[key];
+            return entry.find[key].every(function (tag) {
+              return known ? Object.prototype.hasOwnProperty.call(known, tag) : SacI18n.has("language." + tag);
+            });
+          });
+        }));
+
+        // ---------- Phone and directions ----------
+        assert("phone links start a call", model.phoneLink("916-492-2591") === "tel:+19164922591");
+        assert("a missing or short phone gives no link", model.phoneLink(null) === "" && model.phoneLink("123") === "");
+        assert("directions use the address", /destination=1111%20Howe%20Ave/.test(model.directionsLink({ address: "1111 Howe Ave, Sacramento" })) &&
+          model.directionsLink({ address: null }) === "");
+        const badPhones = everyone.filter(function (p) { return p.phone !== null && !/^\d{3}-\d{3}-\d{4}$/.test(p.phone); });
+        assert("every phone in providers.json reads 916-555-0100, or is null" + badPhones.map(function (p) { return " " + p.id; }), badPhones.length === 0);
+        assert("every published provider has a phone or a website", everyone.every(function (p) {
+          return !p.reviewed || model.phoneLink(p.phone) || /^https:\/\//.test(p.website);
+        }));
+        assert("ids are unique", new Set(everyone.map(function (p) { return p.id; })).size === everyone.length);
+
+        // ---------- Every filter alone and in pairs ----------
+        // Checks the rule directly on the data: OR inside a group, AND between groups.
+        const fields = {
+          kind: function (p) { return [p.helpType]; },
+          service: function (p) { return p.services || []; },
+          cost: function (p) { return [p.cost]; },
+          lang: function (p) { return p.languages || []; },
+          type: function (p) { return [p.importedType]; },
+          county: function (p) { return [p.county]; }
+        };
+        const options = [];
+        Object.keys(fields).forEach(function (group) {
+          const values = new Set();
+          providers.forEach(function (p) { fields[group](p).forEach(function (value) { if (value) { values.add(value); } }); });
+          values.forEach(function (value) { options.push({ group: group, value: value }); });
+        });
+        let combinations = 0;
+        const wrong = [];
+        const wrongMap = [];
+        const checkFilters = function (chosen) {
+          const filters = Object.assign({}, none);
+          chosen.forEach(function (option) { filters[option.group] = filters[option.group].concat(option.value); });
+          const found = model.filterProviders(providers, filters);
+          const expected = providers.filter(function (p) {
+            return Object.keys(fields).every(function (group) {
+              return !filters[group].length || filters[group].some(function (value) { return fields[group](p).includes(value); });
+            });
+          });
+          const name = chosen.map(function (option) { return option.value; }).join(" + ");
+          if (found.length !== expected.length || !expected.every(function (p) { return found.includes(p); })) {
+            wrong.push(name);
+          }
+          const onMap = model.groupByLocation(found).reduce(function (sum, group) { return sum + group.providers.length; }, 0);
+          const noPlace = found.filter(function (p) { return p.lat === null; }).length;
+          if (onMap + noPlace !== found.length) {
+            wrongMap.push(name);
+          }
+          combinations += 1;
+        };
+        options.forEach(function (first, index) {
+          checkFilters([first]);
+          options.slice(index + 1).forEach(function (second) { checkFilters([first, second]); });
+        });
+        assert("every filter alone and every pair finds the right providers (" + combinations + " checked)" + wrong.slice(0, 5).join("; "), wrong.length === 0);
+        assert("the map holds the same providers as the list for each of them" + wrongMap.slice(0, 5).join("; "), wrongMap.length === 0);
+
+        // ---------- Nothing found ----------
+        const stuck = Object.assign({}, none, { q: "lawyer", county: ["Yuba"] });
+        const loosened = model.relaxations(providers, stuck);
+        assert("a search with no results offers choices that do have results",
+          model.filterProviders(providers, stuck).length === 0 && loosened.length === 2 &&
+          loosened.every(function (option) { return option.count > 0 && model.filterProviders(providers, option.filters).length === option.count; }));
+        assert("a county with no legal office points to nonprofits that serve a wider area",
+          ["El Dorado", "Sutter", "Yuba"].every(function (county) {
+            const wide = model.wideLegalHelp(providers, county);
+            return wide.length > 0 && wide.every(function (p) { return p.importedType !== "Law Firm" && p.county !== county; });
+          }));
+
+        // ---------- Real pages ----------
+        function loadFrame(src, ready) {
+          return new Promise(function (resolve) {
+            const frame = document.createElement("iframe");
+            frame.title = "Page under test";
+            frame.width = 390;
+            frame.height = 700;
+            frame.src = src;
+            frame.addEventListener("load", function () {
+              const started = Date.now();
+              (function wait() {
+                if (ready(frame.contentDocument) || Date.now() - started > 5000) { resolve(frame); } else { setTimeout(wait, 50); }
+              })();
+            }, { once: true });
+            document.body.appendChild(frame);
+          });
+        }
+        const listReady = function (doc) { return doc.querySelector("#provider-results li") || !doc.getElementById("empty-state").hidden; };
+
+        const page = await loadFrame("../../site/directory.html?hl=en&q=lawer", listReady);
+        const firstRow = page.contentDocument.querySelector("#provider-results li");
+        assert("the search page accepts a typo, and each row has a call link",
+          firstRow && /^tel:\+1\d{10}$/.test(firstRow.querySelector(".provider-row-phone").getAttribute("href")));
+        assert("typed words move after the # in the address, so they are never sent to the server",
+          page.contentWindow.location.hash === "#q=lawer" && !/[?&]q=/.test(page.contentWindow.location.search));
+        page.remove();
+
+        const map = await loadFrame("../../site/directory.html?hl=en&view=map", function (doc) {
+          return listReady(doc) && doc.querySelector(".provider-marker-icon");
+        });
+        const visible = model.visibleProviders(everyone, SAC_CONFIG);
+        assert("the map draws one marker for each address",
+          map.contentDocument.querySelectorAll(".provider-marker-icon").length === model.groupByLocation(visible).length);
+        map.remove();
+
+        const nothing = await loadFrame("../../site/directory.html?hl=en&q=zzzzqqq&kind=legal", listReady);
+        const again = nothing.contentDocument.querySelector("#relax-list button");
+        assert("with no results, a button offers the search without the unknown word", again && /zzzzqqq/.test(again.textContent));
+        again.click();
+        assert("pressing it shows results", nothing.contentDocument.querySelectorAll("#provider-results li").length > 0);
+        nothing.remove();
+
+        const county = await loadFrame("../../site/directory.html?hl=en&county=Yuba", listReady);
+        assert("a county without a legal office says so and links to other help",
+          !county.contentDocument.getElementById("county-note").hidden &&
+          county.contentDocument.querySelectorAll("#county-note a").length >= 3);
+        county.remove();
+
+        const detail = await loadFrame("../../site/provider.html?hl=en&id=opening-doors-inc", function (doc) {
+          return doc.querySelector(".provider-actions");
+        });
+        const detailDoc = detail.contentDocument;
+        const actions = Array.from(detailDoc.querySelectorAll(".provider-actions a"));
+        assert("a provider page starts with call, directions and website, each at least 44px tall",
+          actions.length === 3 && actions[0].getAttribute("href") === "tel:+19164922591" &&
+          actions.every(function (link) { return link.getBoundingClientRect().height >= 44; }));
+        assert("a provider page has its own title and description", /^Opening Doors, Inc\. \| SacCompass$/.test(detailDoc.title) &&
+          /Opening Doors/.test(detailDoc.querySelector('meta[name="description"]').content));
+        assert("a provider page has a print button", detailDoc.querySelector(".provider-print"));
+        detail.remove();
+
+        const hidden = everyone.find(function (p) { return !p.reviewed; });
+        if (hidden && !SAC_CONFIG.SHOW_UNREVIEWED) {
+          const secret = await loadFrame("../../site/provider.html?hl=en&id=" + hidden.id, function (doc) {
+            return /not found/i.test(doc.getElementById("provider-heading").textContent);
+          });
+          assert("a listing that is not reviewed cannot be opened by its address",
+            /not found/i.test(secret.contentDocument.getElementById("provider-heading").textContent));
+          secret.remove();
+        }
+
+        try { if (window.savedLanguageBeforeTests) { localStorage.setItem("sacLanguage", window.savedLanguageBeforeTests); } } catch (error) {}
+        document.getElementById("test-summary").textContent = passed + " passed, " + failed + " failed.";
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Search, phone and filter tests</h1>
+    <p id="test-summary">Running…</p>
+    <ol id="test-results"></ol>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page tests | SacCompass</title>
+    <style>iframe { width: 1100px; height: 700px; border: 1px solid #ccc; }</style>
+    <script>
+      // Opens every page in all three languages, checks its links, and presses its buttons.
+      window.addEventListener("DOMContentLoaded", async function () {
+        const results = document.getElementById("test-results");
+        const frame = document.getElementById("page");
+        const languages = ["en", "es", "zh-Hans"];
+        const pages = ["index.html", "directory.html", "provider.html?id=opening-doors-inc", "visa-bulletin.html",
+          "about.html", "for-providers.html", "privacy.html", "terms.html", "accessibility.html"];
+        let passed = 0;
+        let failed = 0;
+
+        function assert(name, condition) {
+          const item = document.createElement("li");
+          item.textContent = (condition ? "PASS: " : "FAIL: ") + name;
+          results.appendChild(item);
+          if (condition) { passed += 1; } else { failed += 1; }
+        }
+
+        // Waits until the check is true, for at most 5 seconds.
+        async function until(check) {
+          for (let tries = 0; tries < 100; tries += 1) {
+            try { if (check()) { return true; } } catch (error) {}
+            await new Promise(function (done) { setTimeout(done, 50); });
+          }
+          return false;
+        }
+
+        function open(address) {
+          return new Promise(function (done) {
+            frame.onload = function () { done(frame.contentDocument); };
+            frame.src = "../../site/" + address;
+          });
+        }
+
+        const doc = function () { return frame.contentDocument; };
+        const one = function (selector) { return doc().querySelector(selector); };
+        const withLanguage = function (page, language) {
+          return page + (page.includes("?") ? "&" : "?") + "hl=" + language;
+        };
+        const visible = function (node) { return Boolean(node) && node.getClientRects().length > 0; };
+
+        const savedLanguage = localStorage.getItem("sacLanguage");
+        const checkedLinks = {};
+        const titles = {};
+
+        for (const language of languages) {
+          for (const page of pages) {
+            const label = language + " " + page + ": ";
+            await open(withLanguage(page, language));
+            await until(function () { return one("#site-footer a") && doc().documentElement.lang === language; });
+            if (page.startsWith("provider")) {
+              await until(function () { return one("#provider-content a"); });
+            }
+            assert(label + "has the right language", doc().documentElement.lang === language);
+            assert(label + "has one main heading", doc().querySelectorAll("h1").length === 1);
+            assert(label + "has a title and a description", doc().title.length > 5 &&
+              one('meta[name="description"]').content.length > 20);
+            assert(label + "has its own title", !titles[doc().title] || titles[doc().title] === page);
+            titles[doc().title] = page;
+            assert(label + "is wide enough for its text",
+              doc().documentElement.scrollWidth <= frame.contentWindow.innerWidth);
+            assert(label + "links have text", Array.from(doc().querySelectorAll("a, button")).every(function (node) {
+              return !visible(node) || node.textContent.trim() || node.getAttribute("aria-label");
+            }));
+
+            const dead = [];
+            for (const link of doc().querySelectorAll("a[href]")) {
+              const target = new URL(link.href);
+              if (target.origin !== location.origin) { continue; }
+              const address = target.pathname;
+              if (!(address in checkedLinks)) {
+                checkedLinks[address] = (await fetch(address, { method: "HEAD" })).ok;
+              }
+              if (!checkedLinks[address]) { dead.push(address); }
+            }
+            assert(label + "links inside the site open" + (dead.length ? " " + dead.join(", ") : ""), dead.length === 0);
+          }
+
+          // Home: search goes to the directory with the words after "#".
+          await open(withLanguage("index.html", language));
+          await until(function () { return one("#site-footer a"); });
+          one("#help-search").value = "asylum";
+          one(".search-form button").click();
+          assert(language + " home search opens the directory with the words after #",
+            await until(function () {
+              return frame.contentWindow.location.pathname.includes("directory") &&
+                frame.contentWindow.location.hash === "#q=asylum" && one("#provider-results li, #provider-results article");
+            }) && !frame.contentWindow.location.search.includes("asylum"));
+
+          // Directory: page buttons, a filter, clear, and the map.
+          await open(withLanguage("directory.html", language));
+          await until(function () { return one("#pagination a"); });
+          const firstName = one("#provider-results h3, #provider-results h2").textContent;
+          Array.from(doc().querySelectorAll("#pagination a")).pop().click();
+          assert(language + " next page shows other providers", await until(function () {
+            return one("#provider-results h3, #provider-results h2").textContent !== firstName;
+          }));
+          const filter = one('#directory-filters input[type="checkbox"], #directory-filters input[type="radio"]:not(:checked)');
+          filter.click();
+          assert(language + " choosing a filter shows a clear button",
+            await until(function () { return visible(one("#active-filters .clear-filters")); }));
+          one("#active-filters .clear-filters").click();
+          assert(language + " clear all removes the filters",
+            await until(function () { return !visible(one("#active-filters .clear-filters")); }));
+          one('[data-view="map"]').click();
+          assert(language + " map shows pins", await until(function () { return one("#map-panel .leaflet-marker-icon, #map-panel .leaflet-interactive"); }));
+
+          // Provider: call and website buttons.
+          await open(withLanguage("provider.html?id=opening-doors-inc", language));
+          await until(function () { return one("#provider-content a"); });
+          assert(language + " provider has a Call button", visible(one('a[href="tel:+19164922591"]')));
+          assert(language + " provider title has its name", doc().title.includes("Opening Doors"));
+
+          // Visa Bulletin: a date gives an answer, and both charts open.
+          await open(withLanguage("visa-bulletin.html", language));
+          await until(function () { return one("#check-category option"); });
+          one("#check-date").value = "2015-01-01";
+          one("#priority-check button").click();
+          assert(language + " date check gives an answer",
+            await until(function () { return one("#check-result").textContent.trim().length > 20; }));
+          one('[data-chart="datesForFiling"]').click();
+          assert(language + " second chart opens", await until(function () {
+            return one('[data-chart="datesForFiling"]').getAttribute("aria-current");
+          }));
+        }
+
+        if (savedLanguage === null) {
+          localStorage.removeItem("sacLanguage");
+        } else {
+          localStorage.setItem("sacLanguage", savedLanguage);
+        }
+        document.getElementById("test-summary").textContent = passed + " passed, " + failed + " failed.";
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Page tests</h1>
+    <p id="test-summary">Running...</p>
+    <ul id="test-results"></ul>
+    <iframe id="page" title="Page being tested"></iframe>
+  </body>
+</html>

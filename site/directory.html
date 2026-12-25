@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" data-i18n-attr="content:meta.directory.description" content="Find immigration legal help and citizenship services in Greater Sacramento.">
+    <meta name="description" data-i18n-attr="content:meta.directory.description" content="Search immigration lawyers, nonprofits and community help in Greater Sacramento by need, county, language and cost.">
     <title data-i18n="meta.directory.title">Find help | SacCompass</title>
     <meta name="theme-color" content="#1D4E89">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
     <!-- Open Graph: how the page looks when a link is shared. -->
     <meta property="og:type" content="website">
     <meta property="og:title" data-i18n-attr="content:meta.directory.title" content="Find help | SacCompass">
-    <meta property="og:description" data-i18n-attr="content:meta.directory.description" content="Find immigration legal help and citizenship services in Greater Sacramento.">
+    <meta property="og:description" data-i18n-attr="content:meta.directory.description" content="Search immigration lawyers, nonprofits and community help in Greater Sacramento by need, county, language and cost.">
     <meta property="og:image" content="https://saccompass.vercel.app/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
@@ -21,6 +21,7 @@
     <script defer src="js/config.js"></script>
     <script defer src="js/site.js"></script>
     <script defer src="js/labels.js"></script>
+    <script defer src="js/search-words.js"></script>
     <script defer src="js/directory-model.js"></script>
     <script defer src="vendor/leaflet/leaflet.js"></script>
     <script defer src="js/map.js"></script>
@@ -33,60 +34,58 @@
 
     <main id="main-content" class="directory-page">
       <div class="container">
-        <h1 data-i18n="directory.heading">Find immigration help</h1>
-        <p class="muted page-intro" data-i18n="directory.locationNote">A listed office location does not confirm a provider's service area, eligibility, or current availability.</p>
-        <p class="muted page-intro" data-i18n="directory.countiesNote">SacCompass covers the seven counties of Greater Sacramento: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada. Counties appear in the filter once a provider there has been added.</p>
+        <h1 data-i18n="directory.heading">Find immigration and community help</h1>
+        <p class="muted page-intro" data-i18n="directory.locationNote">SacCompass covers Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada counties. Call before you go: an office may serve only some areas or people.</p>
 
         <div class="directory-layout">
-          <div class="filter-column">
+          <form id="directory-filters" class="filter-column">
+            <div class="filter-search">
+              <label for="directory-search" data-i18n="directory.searchLabel">Search by need, name, city or language</label>
+              <input id="directory-search" name="q" type="search" autocomplete="off" enterkeyhint="search">
+              <p class="filter-note" data-i18n="directory.searchHint">Try “green card”, “free lawyer” or “English class”.</p>
+            </div>
             <button class="button button-secondary filters-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filter-panel" data-i18n="ui.filters">Filters</button>
-            <aside class="filter-panel" id="filter-panel" aria-label="Provider filters" data-i18n-attr="aria-label:directory.filterPanel">
-              <form id="directory-filters">
-                <!-- Kind of help comes first: legal help and community help are different things. -->
-                <fieldset class="filter-group filter-group-kind" id="kind-filters">
-                  <legend data-i18n="directory.kindOfHelp">Kind of help</legend>
-                  <div class="filter-options"></div>
-                </fieldset>
-                <div class="filter-search">
-                  <label for="directory-search" data-i18n="directory.searchLabel">Search by name, city, service or language</label>
-                  <input id="directory-search" name="q" type="search" autocomplete="off">
-                </div>
-                <fieldset class="filter-group" id="county-filters">
-                  <legend data-i18n="directory.county">County</legend>
-                  <div class="filter-options"></div>
-                </fieldset>
-                <fieldset class="filter-group" id="service-filters">
-                  <legend data-i18n="directory.typeOfLegalHelp">Type of legal help</legend>
-                  <div class="filter-options"></div>
-                </fieldset>
-                <fieldset class="filter-group" id="community-service-filters">
-                  <legend data-i18n="directory.typeOfCommunityHelp">Type of community help</legend>
-                  <div class="filter-options"></div>
-                </fieldset>
-                <fieldset class="filter-group" id="cost-filters">
-                  <legend data-i18n="ui.cost">Cost</legend>
-                  <p class="filter-note" id="cost-note" data-i18n="directory.costNote">We only show cost for providers we have reviewed, so this filter finds reviewed providers only.</p>
-                  <div class="filter-options"></div>
-                </fieldset>
-                <fieldset class="filter-group" id="language-filters">
-                  <legend data-i18n="directory.language">Language</legend>
-                  <div class="filter-options"></div>
-                  <button class="text-button language-toggle" id="language-toggle" type="button" aria-expanded="false" hidden></button>
-                </fieldset>
-                <fieldset class="filter-group" id="type-filters">
-                  <legend data-i18n="directory.typeOfProvider">Type of provider</legend>
-                  <div class="filter-options"></div>
-                </fieldset>
-                <button class="button button-secondary filters-done" id="filters-done" type="button" data-i18n="directory.done">Done</button>
-              </form>
-            </aside>
-          </div>
+            <div class="filter-panel" id="filter-panel" role="group" aria-label="Provider filters" data-i18n-attr="aria-label:directory.filterPanel">
+              <!-- Kind of help comes first: legal help and community help are different things. -->
+              <fieldset class="filter-group filter-group-kind" id="kind-filters">
+                <legend data-i18n="directory.kindOfHelp">Kind of help</legend>
+                <div class="filter-options"></div>
+              </fieldset>
+              <fieldset class="filter-group" id="county-filters">
+                <legend data-i18n="directory.county">County</legend>
+                <div class="filter-options"></div>
+              </fieldset>
+              <fieldset class="filter-group" id="service-filters">
+                <legend data-i18n="directory.typeOfLegalHelp">Type of legal help</legend>
+                <div class="filter-options"></div>
+              </fieldset>
+              <fieldset class="filter-group" id="community-service-filters">
+                <legend data-i18n="directory.typeOfCommunityHelp">Type of community help</legend>
+                <div class="filter-options"></div>
+              </fieldset>
+              <fieldset class="filter-group" id="cost-filters">
+                <legend data-i18n="ui.cost">Cost</legend>
+                <p class="filter-note" id="cost-note" data-i18n="directory.costNote">We only show cost for providers we have reviewed, so this filter finds reviewed providers only.</p>
+                <div class="filter-options"></div>
+              </fieldset>
+              <fieldset class="filter-group" id="language-filters">
+                <legend data-i18n="directory.language">Language</legend>
+                <div class="filter-options"></div>
+                <button class="text-button language-toggle" id="language-toggle" type="button" aria-expanded="false" hidden></button>
+              </fieldset>
+              <fieldset class="filter-group" id="type-filters">
+                <legend data-i18n="directory.typeOfProvider">Type of provider</legend>
+                <div class="filter-options"></div>
+              </fieldset>
+              <button class="button button-secondary filters-done" id="filters-done" type="button" data-i18n="directory.done">Show results</button>
+            </div>
+          </form>
 
           <section class="directory-results" id="results-area" aria-label="Provider results" data-i18n-attr="aria-label:directory.results">
             <div class="results-toolbar">
               <div>
                 <h2 id="results-heading" class="results-heading" tabindex="-1" data-i18n="directory.results">Provider results</h2>
-                <noscript><p class="results-status">This list needs JavaScript. Please turn JavaScript on to see providers. / 此列表需要启用 JavaScript 才能显示机构。</p></noscript>
+                <noscript><p class="results-status">This list needs JavaScript. Please turn JavaScript on to see providers. / Esta lista necesita JavaScript. Actívelo para ver los proveedores. / 此列表需要启用 JavaScript 才能显示机构。</p></noscript>
                 <p id="results-status" class="results-status" role="status" aria-live="polite" data-i18n="ui.loading">Loading providers…</p>
               </div>
               <p class="results-order small muted" data-i18n="directory.order">Listed A to Z. Order does not rank providers.</p>
@@ -97,7 +96,7 @@
               <a href="directory.html?view=map" data-view="map" data-i18n="directory.map">Map</a>
             </nav>
             <div class="map-panel" id="map-panel" hidden>
-              <p class="map-note small muted" data-i18n="directory.mapNote">The list below has the same information as the map.</p>
+              <p class="map-note small muted" id="map-note" data-i18n="directory.mapNote">The map shows every result. The list below has the same providers, in pages of 10.</p>
               <!-- Map key: the marker styles are drawn with CSS (see .provider-marker in styles.css). -->
               <div class="map-legend">
                 <h3 class="visually-hidden" data-i18n="directory.mapLegend">Map key</h3>
@@ -113,10 +112,12 @@
             </div>
             <div id="active-filters" class="active-filters" hidden></div>
             <p id="results-error" class="results-message" hidden data-i18n="directory.loadError">We couldn't load the provider list. Please refresh the page.</p>
+            <div id="county-note" class="provider-credential provider-credential-community county-note" hidden></div>
             <div id="empty-state" class="results-message" hidden>
               <p data-i18n="directory.emptyTitle">No providers match these filters.</p>
+              <p data-i18n="directory.emptyHint">You can try one of these:</p>
+              <ul id="relax-list" class="relax-list"></ul>
               <button class="text-button clear-filters" type="button" data-i18n="ui.clearAll">Clear all</button>
-              <p class="small muted" data-i18n="directory.emptyHint">Try removing a filter or searching by city.</p>
             </div>
             <ul id="provider-results" class="provider-list" hidden></ul>
             <nav id="pagination" class="pagination" aria-label="Pagination" data-i18n-attr="aria-label:directory.pagination" hidden></nav>

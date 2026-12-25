@@ -40,19 +40,47 @@
         assert("formatCutoff shows a readable date", model.formatCutoff("2021-01-22") === "Jan 22, 2021");
         assert("formatMonth shows the bulletin month", model.formatMonth("2026-12") === "December 2026");
 
-        const data = await (await fetch("../../site/data/visa-bulletin.json")).json();
+        const file = await (await fetch("../../site/data/visa-bulletin.json")).json();
         const datePattern = /^(C|U|\d{4}-\d{2}-\d{2})$/;
-        ["finalAction", "datesForFiling"].forEach(function (chart) {
-          model.CATEGORIES.forEach(function (category) {
-            const row = data[chart][category.key];
-            assert(chart + " has row " + category.key, Boolean(row));
-            if (row) {
-              assert(chart + " " + category.key + " has every country with a valid value",
-                Object.keys(model.COUNTRIES).every(function (country) { return datePattern.test(row[country]); }));
-            }
+        assert("the file holds at least one bulletin", Array.isArray(file.bulletins) && file.bulletins.length > 0);
+        assert("each month is in the file once",
+          new Set(file.bulletins.map(function (item) { return item.bulletin.month; })).size === file.bulletins.length);
+        file.bulletins.forEach(function (data) {
+          const month = data.bulletin.month;
+          assert(month + " is written like 2027-01", /^\d{4}-(0[1-9]|1[0-2])$/.test(month));
+          ["finalAction", "datesForFiling"].forEach(function (chart) {
+            model.CATEGORIES.forEach(function (category) {
+              const row = data[chart][category.key];
+              assert(month + " " + chart + " " + category.key + " has every country with a valid value",
+                Boolean(row) && Object.keys(model.COUNTRIES).every(function (country) {
+                  return datePattern.test(row[country]) && (row[country].length === 1 || model.isRealDate(row[country]));
+                }));
+            });
           });
+          // The date to file is never earlier than the final action date. If it is, a number was mistyped.
+          const reversed = model.CATEGORIES.filter(function (category) {
+            return Object.keys(model.COUNTRIES).some(function (country) {
+              const action = data.finalAction[category.key][country];
+              const filing = data.datesForFiling[category.key][country];
+              return action.length > 1 && filing.length > 1 && filing < action;
+            });
+          });
+          assert(month + ": no filing date is earlier than its final action date" +
+            reversed.map(function (category) { return " " + category.key; }), reversed.length === 0);
+          assert(month + " names its source", /^https:\/\/travel\.state\.gov\//.test(data.bulletin.sourceUrl));
         });
-        assert("data names its source", /^https:\/\/travel\.state\.gov\//.test(data.bulletin.sourceUrl));
+
+        // ---------- Which month is shown, and the out of date message ----------
+        const months = ["2026-12", "2027-01"].map(function (month) { return { bulletin: { month: month } }; });
+        const shown = function (now) { return model.currentBulletin(months, now).bulletin.month; };
+        assert("in December the December bulletin is shown", shown("2026-12") === "2026-12");
+        assert("on January 1 the January bulletin takes over", shown("2027-01") === "2027-01");
+        assert("later months keep the newest bulletin", shown("2027-04") === "2027-01");
+        assert("in December, January is offered as the next one", model.nextBulletin(months, "2026-12").bulletin.month === "2027-01");
+        assert("in January there is no next one yet", model.nextBulletin(months, "2027-01") === null);
+        assert("a bulletin from an earlier month is out of date", model.isOutOfDate("2027-01", "2027-02"));
+        assert("this month's bulletin is not out of date", !model.isOutOfDate("2027-01", "2027-01"));
+        assert("monthOf writes a two-digit month", model.monthOf(new Date(2027, 0, 1)) === "2027-01");
 
         const summary = document.getElementById("test-summary");
         summary.textContent = passed + " passed, " + failed + " failed.";

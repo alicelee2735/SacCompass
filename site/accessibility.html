@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" data-i18n-attr="content:meta.accessibility.description" content="How SacCompass works with keyboards, screen readers and large text, what does not work well yet, and how to tell us.">
+    <title data-i18n="meta.accessibility.title">Accessibility | SacCompass</title>
+    <meta name="theme-color" content="#1D4E89">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <!-- Open Graph: how the page looks when a link is shared. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" data-i18n-attr="content:meta.accessibility.title" content="Accessibility | SacCompass">
+    <meta property="og:description" data-i18n-attr="content:meta.accessibility.description" content="How SacCompass works with keyboards, screen readers and large text, what does not work well yet, and how to tell us.">
+    <meta property="og:image" content="https://saccompass.vercel.app/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="site.skipTo">Skip to main content</a>
+    <header id="site-header"></header>
+
+    <main id="main-content" class="about-page">
+      <div class="container text-page">
+        <h1 data-i18n="accessibilityPage.heading">Accessibility</h1>
+        <p class="lead" data-i18n="accessibilityPage.lead">We want everyone to be able to use SacCompass. Our goal is to meet WCAG 2.2, level AA, a widely used standard for accessible websites.</p>
+
+        <section class="section" aria-labelledby="works-heading">
+          <h2 id="works-heading" data-i18n="accessibilityPage.worksHeading">What we have done</h2>
+          <ul>
+            <li data-i18n="accessibilityPage.keyboard">Every link, button and filter works with a keyboard, and a yellow mark shows where you are.</li>
+            <li data-i18n="accessibilityPage.zoom">Pages work at 200% zoom and on narrow phones.</li>
+            <li data-i18n="accessibilityPage.contrast">Text has strong contrast, and we do not use color alone to give information.</li>
+            <li data-i18n="accessibilityPage.plain">We use plain words in English, Spanish and Chinese.</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="problems-heading">
+          <h2 id="problems-heading" data-i18n="accessibilityPage.problemsHeading">Known problems</h2>
+          <ul>
+            <li data-i18n="accessibilityPage.map">The map is hard to use with a screen reader. The list below it has the same providers.</li>
+            <li data-i18n="accessibilityPage.table">The Visa Bulletin tables are wide. On a phone you need to slide them sideways.</li>
+            <li data-i18n="accessibilityPage.english">Provider names, addresses and descriptions are only in English.</li>
+            <li data-i18n="accessibilityPage.tested">We tested the site ourselves with a keyboard and automated tools. People who use screen readers every day have not tested it yet.</li>
+            <li data-i18n="accessibilityPage.outside">Provider websites are not ours, and some may be hard to use. Calling may be easier.</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="report-heading">
+          <h2 id="report-heading" data-i18n="accessibilityPage.reportHeading">Tell us about a problem</h2>
+          <p data-i18n-html="accessibilityPage.reportText">Email <a class="contact-email" href="mailto:cli@immimap.org">cli@immimap.org</a>. Tell us the page, what you tried to do, and the device or tool you use. If you need something from this site in another format, ask us.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>
