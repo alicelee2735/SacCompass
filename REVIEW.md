@@ -175,7 +175,7 @@ Already published:
 - [x] KILO Immigration: Peter Kyung, Sasha Ganji
 - [x] Law Office of Hitomi Lisa Kobayashi: Hitomi Lisa Kobayashi
 - [x] Martinez Law Group: Gloria Martinez-Senftner
-- [ ] Mendoza Immigration: a lawyer directory lists Elias Mendoza as current in Washington (43857) and Arizona (036789), with no California license. Immigration law is federal, so this can be allowed. Your rule asks for a confirmed State Bar license, so please decide if it stays.
+- [x] Mendoza Immigration: **hidden**, decided by Alessandra on December 24, 2026. A lawyer directory lists Elias Mendoza as current in Washington (43857) and Arizona (036789), with no California license.
 - [x] Morris Law Group: Raissa Morris
 - [ ] Wilner & O'Reilly: Chien-Yu (Michael) Wang leads the Sacramento office. A lawyer directory lists California license 265875 as current. Official page: https://apps.calbar.ca.gov/attorney/Licensee/Detail/265875
 - [ ] Yasrebi Law (two offices): Arash Yasrebi is the only lawyer its site names as an attorney. A lawyer directory lists California license 294769 as current. Official page: https://apps.calbar.ca.gov/attorney/Licensee/Detail/294769

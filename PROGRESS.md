@@ -46,10 +46,11 @@ Turn them on after these three are settled: the listings in `REVIEW.md`, the leg
 
 ### After her review (December 24, 2026)
 
-- She approved all 27 new listings. All 48 are now switched on.
+- She approved all 27 new listings. 47 are switched on.
 - World Relief: Pashto, Dari, Russian and Ukrainian are back, found on another page of its site. El Dorado Adult Education: "free" confirmed on its class page.
 - Latino Leadership Council shows its website but no phone. Its site has none, and two other pages give two different numbers. The test now asks for a phone or a website.
-- Still open: licenses for Wilner, Yasrebi and Mendoza (`REVIEW.md`, part 3).
+- Mendoza Immigration is hidden, her decision: no California license found. To bring it back, change `"reviewed"` to `true`.
+- Still open: licenses for Wilner and Yasrebi (`REVIEW.md`, part 3).
 
 ## Next
 
