@@ -169,6 +169,8 @@
         const firstRow = page.contentDocument.querySelector("#provider-results li");
         assert("the search page accepts a typo, and each row has a call link",
           firstRow && /^tel:\+1\d{10}$/.test(firstRow.querySelector(".provider-row-phone").getAttribute("href")));
+        assert("typed words move after the # in the address, so they are never sent to the server",
+          page.contentWindow.location.hash === "#q=lawer" && !/[?&]q=/.test(page.contentWindow.location.search));
         page.remove();
 
         const map = await loadFrame("../../site/directory.html?hl=en&view=map", function (doc) {

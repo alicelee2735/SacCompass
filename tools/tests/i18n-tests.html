@@ -198,7 +198,8 @@
           box.innerHTML = html;
           return normal(box.textContent);
         }
-        const pageNames = ["index.html", "directory.html", "provider.html", "visa-bulletin.html", "about.html", "404.html"];
+        const pageNames = ["index.html", "directory.html", "provider.html", "visa-bulletin.html", "about.html", "privacy.html", "terms.html",
+          "accessibility.html", "for-providers.html", "404.html"];
         for (const pageName of pageNames) {
           const html = await (await fetch("../../site/" + pageName)).text();
           const doc = new DOMParser().parseFromString(html, "text/html");

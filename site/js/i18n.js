@@ -30,11 +30,15 @@ const SAC_STRINGS = {
   "site.about": { en: "About", "zh-Hans": "关于我们" },
   "site.home": { en: "Home", "zh-Hans": "首页" },
   "site.footerNavigation": { en: "Footer", "zh-Hans": "页脚导航" },
+  "site.privacy": { en: "Privacy", es: "Privacidad", "zh-Hans": "隐私" },
   "site.disclaimer": {
     en: "SacCompass provides information only, not legal advice. A listing is not an endorsement, and we cannot promise any provider will accept your case. Always confirm details with the provider.",
     "zh-Hans": "沙城指南针仅提供信息，不提供法律建议。收录某家机构不代表我们推荐它，我们也无法保证任何机构会接受您的案件。请务必直接向服务机构核实详情。",
     note: "Legal disclaimer. Please check the meaning is exactly the same."
   },
+  "site.accessibility": { en: "Accessibility", es: "Accesibilidad", "zh-Hans": "无障碍" },
+  "site.terms": { en: "Terms", es: "Términos", "zh-Hans": "使用条款" },
+  "site.forProviders": { en: "For providers", es: "Para proveedores", "zh-Hans": "致服务机构" },
 
   // ---------- Page titles and descriptions (browser tab and search results) ----------
   "meta.home.title": { en: "SacCompass | Immigration help in Sacramento", "zh-Hans": "沙城指南针 | 萨克拉门托移民帮助" },
@@ -65,6 +69,30 @@ const SAC_STRINGS = {
     "zh-Hans": "大萨克拉门托地区免费、独立的移民法律帮助名录。"
   },
   "meta.notFound.title": { en: "Page not found | SacCompass", "zh-Hans": "没有此页面 | SacCompass", note: "Owner's exact wording: keeps the English site name here." },
+  "meta.privacy.description": {
+    en: "What SacCompass does and does not collect: no accounts, no trackers, no questions about your immigration case.",
+    es: "Qué recopila y qué no recopila SacCompass: sin cuentas, sin rastreadores y sin preguntas sobre su caso de inmigración.",
+    "zh-Hans": "沙城指南针收集和不收集哪些信息：无需账户，没有跟踪工具，不询问您的移民案件。"
+  },
+  "meta.privacy.title": { en: "Privacy | SacCompass", es: "Privacidad | SacCompass", "zh-Hans": "隐私政策 | 沙城指南针" },
+  "meta.terms.description": {
+    en: "SacCompass gives information, not legal advice. Read what the site can and cannot do for you.",
+    es: "SacCompass da información, no asesoría legal. Lea lo que el sitio puede y no puede hacer por usted.",
+    "zh-Hans": "沙城指南针提供信息，不提供法律建议。了解本网站能做什么、不能做什么。"
+  },
+  "meta.terms.title": { en: "Terms and disclaimer | SacCompass", es: "Términos y aviso legal | SacCompass", "zh-Hans": "使用条款与免责声明 | 沙城指南针" },
+  "meta.accessibility.description": {
+    en: "How SacCompass works with keyboards, screen readers and large text, what does not work well yet, and how to tell us.",
+    es: "Cómo funciona SacCompass con teclado, lectores de pantalla y texto grande, qué falla todavía y cómo avisarnos.",
+    "zh-Hans": "沙城指南针如何支持键盘、屏幕阅读器和大字体，目前有哪些不足，以及如何告诉我们。"
+  },
+  "meta.accessibility.title": { en: "Accessibility | SacCompass", es: "Accesibilidad | SacCompass", "zh-Hans": "无障碍说明 | 沙城指南针" },
+  "meta.providers.description": {
+    en: "How to correct, update or remove your listing on SacCompass. Listings are free.",
+    es: "Cómo corregir, actualizar o quitar su listado en SacCompass. Los listados son gratis.",
+    "zh-Hans": "如何更正、更新或移除您在沙城指南针上的条目。收录完全免费。"
+  },
+  "meta.providers.title": { en: "For providers | SacCompass", es: "Para proveedores | SacCompass", "zh-Hans": "致服务机构 | 沙城指南针" },
 
   // ---------- Types of help (filters, home page, provider rows) ----------
   "service.Citizenship": { en: "Citizenship", "zh-Hans": "入籍", note: "入籍 = naturalization; 公民身份 is the other common wording." },
@@ -586,10 +614,6 @@ const SAC_STRINGS = {
     note: "Contains HTML. Keep the <a> tag and its id."
   },
   "about.reviewedMonth": { en: "Reviewed listings show the month we last checked them.", "zh-Hans": "已审核的条目会显示我们最近一次核实的月份。" },
-  "about.unreviewed": {
-    en: "Some listings are marked \"Unreviewed\". These came from public sources. We have not checked them yet. Please confirm the details with the provider.",
-    "zh-Hans": "有些条目标有“未审核”。这些信息来自公开来源，我们尚未核实。请向服务机构确认详情。"
-  },
   "about.notEndorsement": {
     en: "A listing is not an endorsement. We cannot promise that any provider will take your case.",
     "zh-Hans": "收录不代表推荐。我们无法保证任何机构会接受您的案件。"
@@ -615,24 +639,23 @@ const SAC_STRINGS = {
     note: "Contains HTML. Added （英文） because the linked page is in English."
   },
   "about.privacyHeading": { en: "Privacy", "zh-Hans": "隐私" },
-  "about.privacyAccount": {
-    en: "You do not need an account to use SacCompass. We do not ask for your name or contact details.",
-    "zh-Hans": "使用沙城指南针无需注册账号。我们不会询问您的姓名或联系方式。"
-  },
-  "about.privacyTracking": { en: "The site uses no analytics and no tracking cookies.", "zh-Hans": "本网站不使用任何流量分析工具，也不使用跟踪 Cookie。", note: "Cookie left in English, as is common." },
-  "about.privacyLanguage": {
-    en: "If you choose a language, your browser remembers it on this device. This choice is not sent to us.",
-    "zh-Hans": "如果您选择了语言，浏览器会在本设备上记住您的选择。这项设置不会发送给我们。"
-  },
-  "about.privacyMap": {
-    en: "The directory has a Map view. The map images come from OpenStreetMap. They load only when you open the Map view. When they load, your IP address is shared with OpenStreetMap.",
-    "zh-Hans": "名录提供地图视图。地图图片来自 OpenStreetMap，只有在您打开地图视图时才会加载。加载时，您的 IP 地址会提供给 OpenStreetMap。"
-  },
   "about.reportHeading": { en: "Report a problem", "zh-Hans": "报告问题" },
   "about.reportAsk": { en: "Did you find wrong or old information? Please tell us.", "zh-Hans": "发现信息有误或已过时？请告诉我们。" },
   "about.contactComingSoon": { en: "Contact details coming soon.", "zh-Hans": "联系方式即将公布。" },
   "about.contactIntro": { en: "Email us at ", "zh-Hans": "请发送电子邮件至 " },
+  "about.privacyText": {
+    en: "SacCompass has no accounts, no ads and no trackers. We do not ask about your immigration case. <a href=\"privacy.html\">Read the privacy page</a>.",
+    es: "SacCompass no tiene cuentas, anuncios ni rastreadores. No le preguntamos sobre su caso de inmigración. <a href=\"privacy.html\">Lea la página de privacidad</a>.",
+    "zh-Hans": "沙城指南针没有账户、没有广告，也没有跟踪工具。我们不会询问您的移民案件。<a href=\"privacy.html\">阅读隐私政策</a>。",
+    note: "Contains HTML. Keep the link."
+  },
   "about.contactAfter": { en: ". Please include the provider's name and what is wrong.", "zh-Hans": "。请注明服务机构名称以及哪些信息有误。" },
+  "about.providersText": {
+    en: "Is your office listed? See <a href=\"for-providers.html\">how to correct, update or remove a listing</a>.",
+    es: "¿Aparece su oficina? Vea <a href=\"for-providers.html\">cómo corregir, actualizar o quitar un listado</a>.",
+    "zh-Hans": "您的机构已被收录？请查看<a href=\"for-providers.html\">如何更正、更新或移除条目</a>。",
+    note: "Contains HTML. Keep the link."
+  },
 
   // ---------- Page not found (404) ----------
   "notFound.heading": { en: "We could not find that page", "zh-Hans": "找不到该页面" },
@@ -647,7 +670,300 @@ const SAC_STRINGS = {
     en: "<a href=\"visa-bulletin.html\">Visa Bulletin</a>: this month's green card dates",
     "zh-Hans": "<a href=\"visa-bulletin.html\">排期公告板</a>：本月绿卡排期",
     note: "Contains HTML."
-  }
+  },
+  "legal.effective": {
+    en: "Effective date: December 25, 2026",
+    es: "Fecha de vigencia: 25 de diciembre de 2026",
+    "zh-Hans": "生效日期：2026年12月25日",
+    note: "Shown on the privacy and terms pages. Change the date when the text changes."
+  },
+  "legal.official": { en: "The English version of this page is the official one.", es: "La versión en inglés de esta página es la oficial.", "zh-Hans": "本页以英文版为准。" },
+
+  // ---------- Privacy, terms, accessibility and provider pages ----------
+  "privacyPage.heading": { en: "Privacy", es: "Privacidad", "zh-Hans": "隐私政策" },
+  "privacyPage.deviceHeading": { en: "What stays on your device", es: "Lo que se queda en su dispositivo", "zh-Hans": "保存在您设备上的信息" },
+  "privacyPage.lead": {
+    en: "We do not ask who you are, and we do not ask about your immigration case. SacCompass has no accounts, no ads and no trackers.",
+    es: "No le preguntamos quién es ni le preguntamos sobre su caso de inmigración. SacCompass no tiene cuentas, anuncios ni rastreadores.",
+    "zh-Hans": "我们不会问您是谁，也不会问您的移民案件。沙城指南针没有账户、没有广告，也没有跟踪工具。"
+  },
+  "privacyPage.search": {
+    en: "<strong>Your last search in the directory.</strong> This makes the “Back to results” link work. Your browser deletes it when you close the tab.",
+    es: "<strong>Su última búsqueda en el directorio.</strong> Así funciona el enlace “Volver a los resultados”. Su navegador la borra cuando usted cierra la pestaña.",
+    "zh-Hans": "<strong>您在名录中的最近一次搜索。</strong>这样“返回搜索结果”链接才能使用。关闭标签页后，浏览器会将其删除。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.lang": {
+    en: "<strong>Your language choice.</strong> If you pick a language, your browser remembers it so the next page opens the same way. It stays until you clear your browser data.",
+    es: "<strong>El idioma que eligió.</strong> Si elige un idioma, su navegador lo recuerda para que la siguiente página se abra igual. Se queda hasta que usted borre los datos del navegador.",
+    "zh-Hans": "<strong>您选择的语言。</strong>如果您选择了语言，您的浏览器会记住它，以便下一页使用同样的语言。该记录会保留到您清除浏览器数据为止。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.shared": {
+    en: "If you share a phone or computer, clear your browser history when you finish.",
+    es: "Si comparte el teléfono o la computadora, borre el historial del navegador cuando termine.",
+    "zh-Hans": "如果您与他人共用手机或电脑，使用后请清除浏览记录。"
+  },
+  "privacyPage.date": {
+    en: "<strong>Dates you type on the Visa Bulletin page.</strong> The check happens in your browser. The date is not saved or sent to us.",
+    es: "<strong>Las fechas que escribe en la página del Boletín de Visas.</strong> La comparación se hace en su navegador. La fecha no se guarda ni se nos envía.",
+    "zh-Hans": "<strong>您在排期公告板页面输入的日期。</strong>查询在您的浏览器中完成。该日期不会被保存，也不会发送给我们。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.hostText": {
+    en: "SacCompass is hosted by a company called Vercel. Like any web host, it receives your IP address, your browser type, and the address and time of each page you open. A page address can include a filter you picked, such as a service or a county. Words you type in the search box are not part of what is sent.",
+    es: "SacCompass está alojado por una empresa llamada Vercel. Como cualquier empresa de alojamiento, recibe su dirección IP, el tipo de navegador, y la dirección y la hora de cada página que abre. La dirección de una página puede incluir un filtro que usted eligió, como un servicio o un condado. Las palabras que escribe en el buscador no se envían.",
+    "zh-Hans": "沙城指南针由 Vercel 公司托管。与任何网站托管商一样，它会收到您的 IP 地址、浏览器类型，以及您打开的每个页面的网址和时间。网址中可能包含您选择的筛选条件，例如服务类型或县。您在搜索框中输入的文字不会被发送。"
+  },
+  "privacyPage.hostHeading": { en: "What our web host receives", es: "Lo que recibe la empresa que aloja el sitio", "zh-Hans": "我们的网站托管商会收到什么" },
+  "privacyPage.othersHeading": { en: "Other services", es: "Otros servicios", "zh-Hans": "其他服务" },
+  "privacyPage.hostUse": {
+    en: "We do not use these records to find out who you are. Vercel explains what it does in its <a href=\"https://vercel.com/legal/privacy-notice\">privacy notice</a>.",
+    es: "No usamos estos registros para averiguar quién es usted. Vercel explica lo que hace en su <a href=\"https://vercel.com/legal/privacy-notice\">aviso de privacidad</a>.",
+    "zh-Hans": "我们不会利用这些记录来查明您的身份。Vercel 在其<a href=\"https://vercel.com/legal/privacy-notice\">隐私声明</a>中说明了其做法。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.directions": {
+    en: "<strong>Get directions</strong> opens Google Maps with the office address. Nothing goes to Google before you tap it.",
+    es: "<strong>Cómo llegar</strong> abre Google Maps con la dirección de la oficina. No se envía nada a Google antes de que usted lo toque.",
+    "zh-Hans": "<strong>“查看路线”</strong>会在 Google 地图中打开该机构的地址。在您点击之前，不会向 Google 发送任何信息。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.map": {
+    en: "<strong>Map images</strong> come from OpenStreetMap. They load only if you open the Map view. OpenStreetMap then receives your IP address and which part of the map you look at. See its <a href=\"https://osmfoundation.org/wiki/Privacy_Policy\">privacy policy</a>.",
+    es: "<strong>Las imágenes del mapa</strong> vienen de OpenStreetMap. Solo se cargan si usted abre la vista de mapa. OpenStreetMap recibe entonces su dirección IP y la parte del mapa que mira. Vea su <a href=\"https://osmfoundation.org/wiki/Privacy_Policy\">política de privacidad</a>.",
+    "zh-Hans": "<strong>地图图片</strong>来自 OpenStreetMap，只有当您打开地图视图时才会加载。届时 OpenStreetMap 会收到您的 IP 地址以及您查看的地图区域。请参阅其<a href=\"https://osmfoundation.org/wiki/Privacy_Policy\">隐私政策</a>。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.fonts": {
+    en: "Our fonts and code come from our own site. We load nothing from advertising or social media companies.",
+    es: "Nuestras fuentes y nuestro código vienen de nuestro propio sitio. No cargamos nada de empresas de publicidad ni de redes sociales.",
+    "zh-Hans": "我们的字体和代码都来自本网站。我们不会从广告或社交媒体公司加载任何内容。"
+  },
+  "privacyPage.links": {
+    en: "<strong>Links to other websites</strong> take you to sites we do not control. They have their own privacy rules, and some use trackers.",
+    es: "<strong>Los enlaces a otros sitios</strong> lo llevan a páginas que no controlamos. Tienen sus propias reglas de privacidad y algunas usan rastreadores.",
+    "zh-Hans": "<strong>其他网站的链接</strong>会带您前往我们无法控制的网站。这些网站有各自的隐私规定，有些会使用跟踪工具。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.emailText": {
+    en: "We receive your email address and what you write. We use it to answer you and to fix the site. We do not sell it or share it, unless the law requires us to.",
+    es: "Recibimos su dirección de correo y lo que escribe. Lo usamos para responderle y corregir el sitio. No lo vendemos ni lo compartimos, salvo que la ley nos obligue.",
+    "zh-Hans": "我们会收到您的电子邮件地址和您所写的内容。我们用它来回复您并改进网站。除非法律要求，我们不会出售或分享这些信息。"
+  },
+  "privacyPage.emailHeading": { en: "If you email us", es: "Si nos escribe un correo", "zh-Hans": "如果您给我们发电子邮件" },
+  "privacyPage.emailDelete": {
+    en: "To see, correct or delete an email you sent us, write to <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    es: "Para ver, corregir o borrar un correo que nos envió, escriba a <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    "zh-Hans": "如需查看、更正或删除您发给我们的邮件，请写信至 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.emailWarn": {
+    en: "<strong>Please do not send details about your immigration case</strong>, such as your status, A-number or documents. We cannot help with cases.",
+    es: "<strong>Por favor, no envíe datos de su caso de inmigración</strong>, como su estatus, su número A o sus documentos. No podemos ayudar con casos.",
+    "zh-Hans": "<strong>请不要发送您移民案件的详细信息</strong>，例如您的身份、A 号码（外国人登记号）或文件。我们无法协助处理案件。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.dntText": {
+    en: "Some browsers can send a “Do Not Track” signal. We do not track anyone across websites, so the site works the same way with or without it. We do not let other companies track you on SacCompass.",
+    es: "Algunos navegadores pueden enviar una señal de “No rastrear”. No seguimos a nadie entre sitios web, así que el sitio funciona igual con la señal o sin ella. No permitimos que otras empresas lo rastreen en SacCompass.",
+    "zh-Hans": "有些浏览器可以发送“请勿跟踪”信号。我们不会跨网站跟踪任何人，因此无论是否开启该信号，网站的运作方式都相同。我们不允许其他公司在沙城指南针上跟踪您。"
+  },
+  "privacyPage.dntHeading": { en: "Do Not Track", es: "No rastrear (Do Not Track)", "zh-Hans": "请勿跟踪（Do Not Track）" },
+  "privacyPage.changesText": {
+    en: "If we change this policy, we will post the new version here with a new date. Questions: <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    es: "Si cambiamos esta política, publicaremos aquí la nueva versión con otra fecha. Preguntas: <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    "zh-Hans": "如果我们修改本政策，会在此处发布新版本并更新日期。如有疑问，请联系 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "privacyPage.changesHeading": { en: "Changes and contact", es: "Cambios y contacto", "zh-Hans": "变更与联系方式" },
+  "termsPage.heading": { en: "Terms and disclaimer", es: "Términos y aviso legal", "zh-Hans": "使用条款与免责声明" },
+  "termsPage.adviceHeading": { en: "Not legal advice", es: "No es asesoría legal", "zh-Hans": "不构成法律建议" },
+  "termsPage.lead": {
+    en: "SacCompass helps you find offices to call. It does not give legal advice. By using the site, you agree to the points below.",
+    es: "SacCompass le ayuda a encontrar oficinas a las que llamar. No da asesoría legal. Al usar el sitio, usted acepta los puntos siguientes.",
+    "zh-Hans": "沙城指南针帮助您找到可以联系的机构，但不提供法律建议。使用本网站即表示您同意以下内容。"
+  },
+  "termsPage.relationship": {
+    en: "Using this site or emailing us does not create an attorney-client relationship. We are not a law firm, and we do not represent anyone.",
+    es: "Usar este sitio o escribirnos no crea una relación de abogado y cliente. No somos un bufete de abogados y no representamos a nadie.",
+    "zh-Hans": "使用本网站或给我们发送电子邮件，并不会形成律师与客户关系。我们不是律师事务所，也不代理任何人。"
+  },
+  "termsPage.adviceText": {
+    en: "Everything here is general information. It cannot tell you what to do in your case, which form to file, or whether you qualify for something. For that, talk to a licensed attorney or a DOJ-accredited representative.",
+    es: "Todo lo que hay aquí es información general. No puede decirle qué hacer en su caso, qué formulario presentar ni si usted califica para algo. Para eso, hable con un abogado con licencia o con un representante acreditado por el Departamento de Justicia.",
+    "zh-Hans": "本网站的所有内容均为一般信息，无法告诉您该如何处理自己的案件、应递交哪种表格，或您是否符合某项条件。如有此类问题，请咨询持牌律师或美国司法部认证代表。"
+  },
+  "termsPage.govText": {
+    en: "SacCompass is independent. It is not part of USCIS, the Department of Justice, the State Department, a court or any other agency.",
+    es: "SacCompass es independiente. No forma parte de USCIS, del Departamento de Justicia, del Departamento de Estado, de un tribunal ni de ninguna otra agencia.",
+    "zh-Hans": "沙城指南针是独立运营的，不隶属于美国移民局（USCIS）、司法部、国务院、法院或任何其他政府机构。"
+  },
+  "termsPage.govHeading": { en: "Not a government site", es: "No es un sitio del gobierno", "zh-Hans": "不是政府网站" },
+  "termsPage.endorse": {
+    en: "A listing is not an endorsement or a recommendation. The order does not rank anyone.",
+    es: "Un listado no es un respaldo ni una recomendación. El orden no clasifica a nadie.",
+    "zh-Hans": "收录某家机构不代表我们认可或推荐它。排列顺序不代表排名。"
+  },
+  "termsPage.listingsHeading": { en: "About the listings", es: "Sobre los listados", "zh-Hans": "关于名录中的机构" },
+  "termsPage.accept": {
+    en: "We cannot promise that a provider will take your case, speak your language that day, or be open when you go.",
+    es: "No podemos prometer que un proveedor acepte su caso, que ese día haya alguien que hable su idioma ni que esté abierto cuando usted vaya.",
+    "zh-Hans": "我们无法保证某家机构会接受您的案件、当天有人能讲您的语言，或在您前往时正在营业。"
+  },
+  "termsPage.paid": {
+    en: "No one pays to be listed, and we are not paid when you contact a provider.",
+    es: "Nadie paga por aparecer, y no recibimos dinero cuando usted se comunica con un proveedor.",
+    "zh-Hans": "没有机构付费被收录；您联系服务机构时，我们也不会获得任何报酬。"
+  },
+  "termsPage.accuracyHeading": { en: "Details can be wrong or old", es: "Los datos pueden estar equivocados o ser antiguos", "zh-Hans": "信息可能有误或过时" },
+  "termsPage.check": {
+    en: "Before you pay or sign anything, check the license of a lawyer with the <a href=\"https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch\">State Bar of California</a>, or look for the organization on the <a href=\"https://www.justice.gov/eoir/recognition-accreditation-roster-reports\">DOJ roster</a>.",
+    es: "Antes de pagar o firmar algo, revise la licencia del abogado en el <a href=\"https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch\">Colegio de Abogados de California</a> o busque la organización en la <a href=\"https://www.justice.gov/eoir/recognition-accreditation-roster-reports\">lista del Departamento de Justicia</a>.",
+    "zh-Hans": "在付款或签署任何文件之前，请在<a href=\"https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch\">加州律师协会</a>网站查询律师的执照，或在<a href=\"https://www.justice.gov/eoir/recognition-accreditation-roster-reports\">美国司法部名单</a>中查找该机构。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "termsPage.outsideHeading": { en: "Other websites and services", es: "Otros sitios y servicios", "zh-Hans": "其他网站与服务" },
+  "termsPage.accuracyText": {
+    en: "We check listings by hand and show the date. Phone numbers, prices, hours and rules still change. We offer the site as it is and cannot guarantee that everything is correct, complete or up to date. Always confirm with the provider, and use the official Visa Bulletin for dates.",
+    es: "Revisamos los listados a mano y mostramos la fecha. Aun así, los teléfonos, precios, horarios y reglas cambian. Ofrecemos el sitio tal como está y no podemos garantizar que todo sea correcto, completo o actual. Confirme siempre con el proveedor y use el Boletín de Visas oficial para las fechas.",
+    "zh-Hans": "我们人工核实各条目并注明日期，但电话、价格、营业时间和规定仍会变动。本网站按现状提供，我们无法保证所有内容正确、完整或最新。请务必向服务机构确认，排期请以官方公告为准。"
+  },
+  "termsPage.liabilityHeading": { en: "Limits on our responsibility", es: "Límites de nuestra responsabilidad", "zh-Hans": "我们的责任限制" },
+  "termsPage.outsideText": {
+    en: "We link to websites we do not run. We are not responsible for what they say or do, or for the services a provider gives you.",
+    es: "Enlazamos a sitios que no administramos. No somos responsables de lo que dicen o hacen, ni de los servicios que le dé un proveedor.",
+    "zh-Hans": "我们会链接到并非由我们运营的网站。对于这些网站的内容或行为，以及服务机构向您提供的服务，我们概不负责。"
+  },
+  "termsPage.law": { en: "California law applies to these terms.", es: "A estos términos se les aplica la ley de California.", "zh-Hans": "本条款适用加利福尼亚州法律。" },
+  "termsPage.liabilityText": {
+    en: "As far as the law allows, SacCompass and the people who run it are not liable for losses that come from using this site, from relying on it, or from a provider listed here. Some rights cannot be limited by law, and nothing here takes those rights away.",
+    es: "Hasta donde la ley lo permita, SacCompass y las personas que lo administran no son responsables de las pérdidas que resulten de usar este sitio, de confiar en él o de un proveedor que aparezca aquí. Hay derechos que la ley no permite limitar, y nada de esto se los quita.",
+    "zh-Hans": "在法律允许的范围内，对于因使用或依赖本网站，或因本网站所列服务机构而造成的损失，沙城指南针及其运营者不承担责任。有些权利依法不得限制，本条款不会剥夺您的这些权利。"
+  },
+  "termsPage.contactText": {
+    en: "If these terms change, we will post the new version here with a new date. Questions: <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    es: "Si estos términos cambian, publicaremos aquí la nueva versión con otra fecha. Preguntas: <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    "zh-Hans": "如果本条款有变更，我们会在此处发布新版本并更新日期。如有疑问，请联系 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "termsPage.contactHeading": { en: "Changes and contact", es: "Cambios y contacto", "zh-Hans": "变更与联系方式" },
+  "accessibilityPage.heading": { en: "Accessibility", es: "Accesibilidad", "zh-Hans": "无障碍说明" },
+  "accessibilityPage.worksHeading": { en: "What we have done", es: "Lo que hemos hecho", "zh-Hans": "我们已经做到的" },
+  "accessibilityPage.lead": {
+    en: "We want everyone to be able to use SacCompass. Our goal is to meet WCAG 2.2, level AA, a widely used standard for accessible websites.",
+    es: "Queremos que todos puedan usar SacCompass. Nuestra meta es cumplir con las WCAG 2.2, nivel AA, una norma muy usada para sitios web accesibles.",
+    "zh-Hans": "我们希望每个人都能使用沙城指南针。我们的目标是达到 WCAG 2.2 AA 级，这是广泛采用的网站无障碍标准。"
+  },
+  "accessibilityPage.zoom": {
+    en: "Pages work at 200% zoom and on narrow phones.",
+    es: "Las páginas funcionan con un aumento del 200% y en teléfonos angostos.",
+    "zh-Hans": "页面放大到 200% 或在窄屏手机上都能正常使用。"
+  },
+  "accessibilityPage.keyboard": {
+    en: "Every link, button and filter works with a keyboard, and a yellow mark shows where you are.",
+    es: "Todos los enlaces, botones y filtros funcionan con el teclado, y una marca amarilla muestra dónde está usted.",
+    "zh-Hans": "所有链接、按钮和筛选条件都可以用键盘操作，黄色标记会显示您所在的位置。"
+  },
+  "accessibilityPage.plain": {
+    en: "We use plain words in English, Spanish and Chinese.",
+    es: "Usamos palabras sencillas en inglés, español y chino.",
+    "zh-Hans": "我们使用通俗易懂的英文、西班牙文和中文。"
+  },
+  "accessibilityPage.contrast": {
+    en: "Text has strong contrast, and we do not use color alone to give information.",
+    es: "El texto tiene buen contraste y no usamos solo el color para dar información.",
+    "zh-Hans": "文字对比度高，我们不会只用颜色来传达信息。"
+  },
+  "accessibilityPage.map": {
+    en: "The map is hard to use with a screen reader. The list below it has the same providers.",
+    es: "El mapa es difícil de usar con un lector de pantalla. La lista de abajo tiene los mismos proveedores.",
+    "zh-Hans": "地图较难配合屏幕阅读器使用。下方列表包含相同的机构。"
+  },
+  "accessibilityPage.problemsHeading": { en: "Known problems", es: "Problemas conocidos", "zh-Hans": "已知问题" },
+  "accessibilityPage.english": {
+    en: "Provider names, addresses and descriptions are only in English.",
+    es: "Los nombres, direcciones y descripciones de los proveedores están solo en inglés.",
+    "zh-Hans": "服务机构的名称、地址和说明仅有英文。"
+  },
+  "accessibilityPage.table": {
+    en: "The Visa Bulletin tables are wide. On a phone you need to slide them sideways.",
+    es: "Las tablas del Boletín de Visas son anchas. En un teléfono hay que deslizarlas hacia los lados.",
+    "zh-Hans": "排期表较宽，在手机上需要左右滑动。"
+  },
+  "accessibilityPage.outside": {
+    en: "Provider websites are not ours, and some may be hard to use. Calling may be easier.",
+    es: "Los sitios de los proveedores no son nuestros y algunos pueden ser difíciles de usar. Llamar puede ser más fácil.",
+    "zh-Hans": "服务机构的网站并非由我们运营，有些可能不易使用。打电话可能更方便。"
+  },
+  "accessibilityPage.tested": {
+    en: "We tested the site ourselves with a keyboard and automated tools. People who use screen readers every day have not tested it yet.",
+    es: "Probamos el sitio nosotros mismos con teclado y herramientas automáticas. Todavía no lo han probado personas que usan lectores de pantalla a diario.",
+    "zh-Hans": "我们用键盘和自动化工具自行测试了网站，但尚未请日常使用屏幕阅读器的人士测试。"
+  },
+  "accessibilityPage.reportText": {
+    en: "Email <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>. Tell us the page, what you tried to do, and the device or tool you use. If you need something from this site in another format, ask us.",
+    es: "Escriba a <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>. Díganos qué página era, qué intentaba hacer y qué dispositivo o herramienta usa. Si necesita algo de este sitio en otro formato, pídanoslo.",
+    "zh-Hans": "请发送电子邮件至 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>，告诉我们是哪个页面、您想做什么，以及您使用的设备或工具。如果您需要以其他格式获取本网站的内容，请告诉我们。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "accessibilityPage.reportHeading": { en: "Tell us about a problem", es: "Avísenos de un problema", "zh-Hans": "告诉我们您遇到的问题" },
+  "providersPage.heading": { en: "For providers", es: "Para proveedores", "zh-Hans": "致服务机构" },
+  "providersPage.changeHeading": { en: "Correct or update a listing", es: "Corregir o actualizar un listado", "zh-Hans": "更正或更新条目" },
+  "providersPage.lead": {
+    en: "Is your office listed here, or should it be? Listings are free, and you can ask us to change or remove yours at any time.",
+    es: "¿Su oficina aparece aquí o debería aparecer? Los listados son gratis y puede pedirnos que cambiemos o quitemos el suyo en cualquier momento.",
+    "zh-Hans": "您的机构已被收录，或者应该被收录？收录完全免费，您可以随时要求我们修改或移除条目。"
+  },
+  "providersPage.removeHeading": { en: "Remove a listing", es: "Quitar un listado", "zh-Hans": "移除条目" },
+  "providersPage.changeText": {
+    en: "Email <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a> with the name of your office, what is wrong, and a link to a page on your website that shows the right details. Every listing page also has a “Report a correction” link.",
+    es: "Escriba a <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a> con el nombre de su oficina, lo que está mal y un enlace a una página de su sitio que muestre los datos correctos. Cada página de listado tiene también un enlace para “Avisar de un error”.",
+    "zh-Hans": "请发送电子邮件至 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>，写明机构名称、哪些信息有误，并附上贵机构网站上显示正确信息的页面链接。每个条目页面也有“报告信息错误”链接。",
+    note: "Contains HTML. Keep the tags."
+  },
+  "providersPage.addHeading": { en: "Ask to be added", es: "Pedir que lo agreguemos", "zh-Hans": "申请收录" },
+  "providersPage.removeText": {
+    en: "Email us from an address at your organization and ask us to remove it. You do not need to give a reason.",
+    es: "Escríbanos desde un correo de su organización y pida que lo quitemos. No tiene que dar una razón.",
+    "zh-Hans": "请用贵机构的电子邮箱写信给我们，要求移除条目。您无需说明原因。"
+  },
+  "providersPage.addAttorney": {
+    en: "Law offices that clearly practice immigration law, with an active State Bar license.",
+    es: "Bufetes que claramente practican derecho migratorio, con licencia activa del Colegio de Abogados.",
+    "zh-Hans": "明确从事移民法业务、律师执照有效的律师事务所。"
+  },
+  "providersPage.addText": {
+    en: "We list offices that help people in Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba or Nevada County, in one of these groups:",
+    es: "Incluimos oficinas que ayudan a personas en los condados de Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba o Nevada, en uno de estos grupos:",
+    "zh-Hans": "我们收录在 Sacramento、Placer、Yolo、El Dorado、Sutter、Yuba 或 Nevada County 提供帮助的机构，须属于以下类别之一："
+  },
+  "providersPage.addCommunity": {
+    en: "Nonprofits and public agencies that offer services such as English classes, health care, food, housing or job help. We mark them as community help, not legal help.",
+    es: "Organizaciones sin fines de lucro y agencias públicas con servicios como clases de inglés, salud, comida, vivienda o empleo. Las marcamos como ayuda comunitaria, no como ayuda legal.",
+    "zh-Hans": "提供英语课程、医疗、食物、住房或就业帮助等服务的非营利组织和公共机构。我们会将其标为社区服务，而非法律帮助。"
+  },
+  "providersPage.addDoj": {
+    en: "Organizations on the Department of Justice recognition roster.",
+    es: "Organizaciones que están en la lista de reconocimiento del Departamento de Justicia.",
+    "zh-Hans": "列入美国司法部认可名单的机构。"
+  },
+  "providersPage.howHeading": { en: "How we choose what to show", es: "Cómo decidimos qué mostrar", "zh-Hans": "我们如何决定显示哪些内容" },
+  "providersPage.addNotario": {
+    en: "We do not list notarios or immigration consultants.",
+    es: "No incluimos a notarios ni a consultores de inmigración.",
+    "zh-Hans": "我们不收录 notario（公证人）或移民顾问。"
+  },
+  "providersPage.howReply": {
+    en: "A person reads every message. This is a small project, so an answer can take some days.",
+    es: "Una persona lee cada mensaje. Este es un proyecto pequeño, así que la respuesta puede tardar unos días.",
+    "zh-Hans": "每封邮件都由真人阅读。这是一个小型项目，回复可能需要几天时间。"
+  },
+  "providersPage.howText": {
+    en: "We use facts from your own website and official rosters. If a fact is not stated there, we leave it out and tell people to ask. No one can pay for a listing or a better position.",
+    es: "Usamos datos de su propio sitio y de listas oficiales. Si un dato no aparece ahí, lo dejamos en blanco y pedimos a la gente que pregunte. Nadie puede pagar por un listado ni por una mejor posición.",
+    "zh-Hans": "我们采用贵机构网站和官方名单上的信息。如果某项信息没有写明，我们会留空并请读者直接询问。任何人都不能付费获得收录或更靠前的位置。"
+  },
 };
 
 (function () {

@@ -36,6 +36,13 @@
     allLink.textContent = fillText(UI_TEXT.seeAllProviders, { total: visibleProviders.length });
   }
 
+  // Send the typed words after a "#", which browsers keep to themselves (see locationQuery in directory.js).
+  document.querySelector(".search-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const query = document.getElementById("help-search").value.trim();
+    window.location.href = SacI18n.href("directory.html" + (query ? "#q=" + encodeURIComponent(query) : ""));
+  });
+
   fetch("data/providers.json")
     .then(function (response) {
       if (!response.ok) {

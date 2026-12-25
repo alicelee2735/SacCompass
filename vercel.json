@@ -112,17 +112,17 @@
     },
     {
       "source": "/legal",
-      "destination": "/about.html",
+      "destination": "/terms.html",
       "permanent": false
     },
     {
       "source": "/en/legal",
-      "destination": "/about.html",
+      "destination": "/terms.html",
       "permanent": false
     },
     {
       "source": "/zh/legal",
-      "destination": "/about.html?hl=zh-Hans",
+      "destination": "/terms.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -148,6 +148,26 @@
     {
       "source": "/zh",
       "destination": "/?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "permanent": false
+    },
+    {
+      "source": "/accessibility",
+      "destination": "/accessibility.html",
+      "permanent": false
+    },
+    {
+      "source": "/for-providers",
+      "destination": "/for-providers.html",
       "permanent": false
     }
   ],

@@ -9,10 +9,22 @@ A new session can start here. Branch: `finish-saccompass`. **Nothing is pushed, 
 
 - **Phase 2, usability.** Call, directions and website buttons first on each provider page. Call link on every result. Search is always visible on phones and understands everyday words and small typos (edit the words in `site/js/search-words.js`). All seven counties are listed, with an honest note where there is no legal office. When nothing matches, the page offers a looser search. Print button and print layout. The phone menu is gone: the three main links are always visible.
 - **Phase 3, Visa Bulletin.** January 2027 is entered and matched against the official PDF (30 rows, 0 differences, on top of two earlier readings). The page shows an "out of date" message by itself when the month is over. Steps for each month: `MONTHLY-UPDATE.md`.
+- **Phase 4, necessary pages.** New: `privacy.html`, `terms.html`, `accessibility.html`, `for-providers.html`, linked in every footer. Questions for an attorney are in `LEGAL-REVIEW.md`.
+
+What the site stores and contacts, from reading the code:
+
+| What | Where |
+|---|---|
+| Language choice (`sacLanguage`) | browser localStorage, stays |
+| Last directory search (`sacDirectoryQuery`) | browser sessionStorage, gone when the tab closes |
+| Visitor IP address and page addresses | Vercel, our web host |
+| Map images | tile.openstreetmap.org, only in Map view |
+| Directions | google.com/maps, only when tapped |
+| Reports | an email the visitor sends to cli@immimap.org |
 
 ## Next
 
-- Phase 4, privacy, terms, accessibility and provider pages.
+- Phase 5, Spanish.
 
 ## Decisions
 
@@ -28,9 +40,12 @@ A new session can start here. Branch: `finish-saccompass`. **Nothing is pushed, 
 - The label "Nonprofit organization" became "Nonprofit or public agency", because adult schools are public.
 - `visa-bulletin.json` can hold more than one month. The page shows December until December 31 and switches to January on January 1 by itself. A button shows the next month early.
 - The USCIS page about which chart to use could not be opened. January says so, based on news reports.
+- Search words used to reach the web host in the page address (`?q=asylum`). They now sit after a `#`, which browsers never send. Filters you click, such as `?service=Asylum`, still reach the host, and the privacy page says so.
+- The "Unreviewed" paragraph on About was removed, because hidden listings are not shown.
 
 ## What needs Alessandra
 
 - Tick `REVIEW.md`.
 - Check lawyer licenses on the State Bar site (list in `REVIEW.md`, part 3).
 - Open https://www.uscis.gov/visabulletininfo and confirm the January 2027 chart (step 5 in `MONTHLY-UPDATE.md`).
+- Show `LEGAL-REVIEW.md` to an attorney. Change the effective date on Privacy and Terms (key `legal.effective` in `i18n.js`) to the day you publish.

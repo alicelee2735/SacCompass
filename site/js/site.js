@@ -24,7 +24,7 @@ const SITE_LANGUAGES = [
   function languageHref(code) {
     const params = new URLSearchParams(window.location.search);
     params.set("hl", code);
-    return window.location.pathname + "?" + params.toString().replace(/\+/g, "%20");
+    return window.location.pathname + "?" + params.toString().replace(/\+/g, "%20") + window.location.hash;
   }
 
   // Internal link in the reader's language (adds ?hl=zh-Hans when Chinese is active).
@@ -65,6 +65,10 @@ const SITE_LANGUAGES = [
             <li><a href="${link("directory.html")}">${SITE_TEXT.findHelp}</a></li>
             <li><a href="${link("visa-bulletin.html")}">${SITE_TEXT.visaBulletin}</a></li>
             <li><a href="${link("about.html")}">${SITE_TEXT.about}</a></li>
+            <li><a href="${link("for-providers.html")}">${SITE_TEXT.forProviders}</a></li>
+            <li><a href="${link("privacy.html")}">${SITE_TEXT.privacy}</a></li>
+            <li><a href="${link("terms.html")}">${SITE_TEXT.terms}</a></li>
+            <li><a href="${link("accessibility.html")}">${SITE_TEXT.accessibility}</a></li>
           </ul>
         </nav>
       </div>

@@ -30,9 +30,21 @@
   // The checkbox groups, in the order the URL and the "Filtered by" chips use.
   const FILTER_GROUPS = ["kind", "service", "cost", "lang", "type", "county"];
 
+  // Typed search words stay after the "#" in the address (directory.html?county=Yolo#q=lawyer).
+  // Browsers never send that part to a server, so our web host does not see what people type.
+  // An older ?q= link still works and is moved after the "#".
+  function locationQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const typed = new URLSearchParams(window.location.hash.slice(1)).get("q");
+    if (typed !== null) {
+      params.set("q", typed);
+    }
+    return params.toString();
+  }
+
   let providers = [];
   let state = {
-    filters: window.SacDirectory.readFilters(window.location.search),
+    filters: window.SacDirectory.readFilters(locationQuery()),
     page: window.SacDirectory.readPage(window.location.search),
     view: new URLSearchParams(window.location.search).get("view") === "map" ? "map" : "list"
   };
@@ -157,14 +169,17 @@
       params.delete("view");
     }
 
+    params.delete("q");
+    const typed = state.filters.q.trim();
+    const hash = typed ? "#q=" + encodeURIComponent(typed) : "";
     const query = window.SacDirectory.writePage(params.toString(), page);
     // SacI18n.href keeps ?hl=zh-Hans on the URL when the page is in Chinese.
-    return SacI18n.href(window.location.pathname + (query ? "?" + query : "")) + window.location.hash;
+    return SacI18n.href(window.location.pathname + (query ? "?" + query : "")) + hash;
   }
 
   function saveCurrentQuery() {
     try {
-      window.sessionStorage.setItem("sacDirectoryQuery", window.location.search);
+      window.sessionStorage.setItem("sacDirectoryQuery", window.location.search + window.location.hash);
     } catch (error) {
       // The directory remains usable when session storage is unavailable.
     }
@@ -656,7 +671,7 @@
   });
 
   window.addEventListener("popstate", function () {
-    state.filters = window.SacDirectory.readFilters(window.location.search, availableLanguages);
+    state.filters = window.SacDirectory.readFilters(locationQuery(), availableLanguages);
     state.page = window.SacDirectory.readPage(window.location.search);
     state.view = new URLSearchParams(window.location.search).get("view") === "map" ? "map" : "list";
     saveCurrentQuery();
@@ -680,7 +695,7 @@
       const counts = window.SacDirectory.facetCounts(providers);
 
       buildFilterOptions(counts);
-      state.filters = window.SacDirectory.readFilters(window.location.search, availableLanguages);
+      state.filters = window.SacDirectory.readFilters(locationQuery(), availableLanguages);
       syncControls();
       renderResults(true);
       updateUrl();
