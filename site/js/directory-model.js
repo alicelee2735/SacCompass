@@ -12,7 +12,7 @@
     return provider && provider.helpType === "community" ? "community" : "legal";
   }
 
-  // The English name of a service tag of either kind, so English searches work on the Chinese page.
+  // The English name of a service tag of either kind, so English searches work on every page.
   function englishServiceLabel(tag) {
     const key = ["service." + tag, "communityService." + tag].find(function (candidate) {
       return SacI18n.has(candidate);

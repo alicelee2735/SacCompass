@@ -6,6 +6,7 @@ const SITE_TEXT = SacI18n.group("site");
 // which the directory uses for its language filter); i18n.js reads it and remembers the choice.
 const SITE_LANGUAGES = [
   { code: "en", name: "English" },
+  { code: "es", name: "Español" },
   { code: "zh-Hans", name: "简体中文" }
 ];
 
@@ -18,7 +19,7 @@ const SITE_LANGUAGES = [
   }
 
   // Link to the same page in another language, keeping other query values (such as a provider id
-  // or directory filters). English also gets ?hl=en, so it replaces a saved Chinese choice.
+  // or directory filters). English also gets ?hl=en, so it replaces a saved Spanish or Chinese choice.
   // The full path is used (not just the file name) so the 404 page, which has <base href="/">,
   // links back to the same missing address instead of a different one.
   function languageHref(code) {
@@ -27,7 +28,7 @@ const SITE_LANGUAGES = [
     return window.location.pathname + "?" + params.toString().replace(/\+/g, "%20") + window.location.hash;
   }
 
-  // Internal link in the reader's language (adds ?hl=zh-Hans when Chinese is active).
+  // Internal link in the reader's language (adds ?hl=es or ?hl=zh-Hans when needed).
   const link = SacI18n.href;
   const activeLanguage = SacI18n.lang;
   const languageLinks = SITE_LANGUAGES.map(function (language) {
@@ -54,11 +55,19 @@ const SITE_LANGUAGES = [
     </div>
   `;
 
+  // Spanish and Chinese pages say when their translation has not been checked yet.
+  const needsCheck = activeLanguage !== "en" && SAC_CONFIG.TRANSLATIONS_CHECKED[activeLanguage] !== true;
+  const translationNote = needsCheck
+    ? '<p class="footer-disclaimer muted">' + SITE_TEXT.translationNote.replace("{email}",
+      '<a href="mailto:' + SAC_CONFIG.CONTACT_EMAIL + '">' + SAC_CONFIG.CONTACT_EMAIL + "</a>") + "</p>"
+    : "";
+
   const footer = document.getElementById("site-footer");
   footer.innerHTML = `
     <div class="site-footer">
       <div class="container footer-inner">
         <p class="footer-disclaimer">${SITE_TEXT.disclaimer}</p>
+        ${translationNote}
         <nav aria-label="${SITE_TEXT.footerNavigation}">
           <ul class="footer-links">
             <li><a href="${link("index.html")}">${SITE_TEXT.home}</a></li>

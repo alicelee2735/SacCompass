@@ -58,7 +58,7 @@
     return line;
   }
 
-  // Provider details are written in English in providers.json. On the Chinese page,
+  // Provider details are written in English in providers.json. On Spanish and Chinese pages,
   // mark them lang="en" so screen readers read them with an English voice.
   function markEnglish(node) {
     if (SacI18n.lang !== "en") {

@@ -1,6 +1,7 @@
-// Writes the Chinese translation review list (CSV) from site/js/i18n.js.
-// Run from the repository root:  node tools/translations/export-review-csv.js [output.csv]
-// Default output: tools/translations/zh-Hans-review.csv. Open it in Excel, Numbers or Google Sheets.
+// Writes one review list (CSV) for each translation in site/js/i18n.js: Spanish and Simplified Chinese.
+// Run from the repository root:  node tools/translations/export-review-csv.js [output folder]
+// Default output: tools/translations/es-review.csv and tools/translations/zh-Hans-review.csv.
+// Open them in Excel, Numbers or Google Sheets. The reviewer writes in the last two columns.
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -33,7 +34,12 @@ const PAGES = {
   provider: "provider.html",
   visaBulletin: "visa-bulletin.html",
   about: "about.html",
-  notFound: "404.html"
+  notFound: "404.html",
+  legal: "privacy.html, terms.html",
+  privacyPage: "privacy.html",
+  termsPage: "terms.html",
+  accessibilityPage: "accessibility.html",
+  providersPage: "for-providers.html"
 };
 
 function cell(value) {
@@ -41,17 +47,28 @@ function cell(value) {
   return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
 }
 
-const rows = [["key", "page", "english", "chinese", "notes"]];
-Object.keys(strings).forEach(function (key) {
-  const prefix = key.split(".")[0];
-  let page = PAGES[prefix] || "";
-  if (key.indexOf("meta.") === 0) {
-    page = key.split(".")[1] + " page: " + PAGES.meta;
-  }
-  rows.push([key, page, strings[key].en, strings[key]["zh-Hans"], strings[key].note || ""]);
-});
+const LANGUAGES = [
+  { code: "es", column: "spanish" },
+  { code: "zh-Hans", column: "chinese" }
+];
+const folder = process.argv[2] || __dirname;
 
-const output = process.argv[2] || path.join(__dirname, "zh-Hans-review.csv");
-// The byte order mark helps Excel open the Chinese text correctly.
-fs.writeFileSync(output, "﻿" + rows.map(function (row) { return row.map(cell).join(","); }).join("\r\n") + "\r\n");
-console.log("Wrote " + (rows.length - 1) + " strings to " + output);
+LANGUAGES.forEach(function (language) {
+  const rows = [["key", "page", "english", language.column, "notes", "ok? (yes or no)", "better wording"]];
+  Object.keys(strings).forEach(function (key) {
+    const prefix = key.split(".")[0];
+    let page = PAGES[prefix] || "";
+    if (key.indexOf("meta.") === 0) {
+      page = key.split(".")[1] + " page: " + PAGES.meta;
+    }
+    // Most notes explain a Chinese word choice, so the Spanish list only keeps the ones about HTML and use.
+    const note = strings[key].note || "";
+    const shownNote = language.code === "zh-Hans" || !/[\u3400-\u9fff]|Chinese|in English/.test(note) ? note : "";
+    rows.push([key, page, strings[key].en, strings[key][language.code], shownNote, "", ""]);
+  });
+
+  const output = path.join(folder, language.code + "-review.csv");
+  // The byte order mark helps Excel open accents and Chinese text correctly.
+  fs.writeFileSync(output, "\ufeff" + rows.map(function (row) { return row.map(cell).join(","); }).join("\r\n") + "\r\n");
+  console.log("Wrote " + (rows.length - 1) + " strings to " + output);
+});

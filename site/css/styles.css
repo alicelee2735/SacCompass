@@ -1532,7 +1532,8 @@ input[type="checkbox"] {
   }
 
   .site-nav ul {
-    gap: 0 20px;
+    gap: 0 16px;
+    font-size: 0.9375rem;
   }
 
   .site-nav a {
@@ -1715,7 +1716,8 @@ input[type="checkbox"] {
   max-width: 820px;
 }
 
-.text-page .section {
+.text-page .section,
+.about-page .section + .section {
   margin-top: 32px;
 }
 

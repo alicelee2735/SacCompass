@@ -21,10 +21,11 @@ What the site stores and contacts, from reading the code:
 | Map images | tile.openstreetmap.org, only in Map view |
 | Directions | google.com/maps, only when tapped |
 | Reports | an email the visitor sends to cli@immimap.org |
+- **Phase 5, Spanish and Chinese.** All 439 texts exist in English, Spanish ("usted") and Simplified Chinese. Review lists: `tools/translations/es-review.csv` and `zh-Hans-review.csv` (with two empty columns for the reviewer).
 
 ## Next
 
-- Phase 5, Spanish.
+- Phase 6, get ready to be found.
 
 ## Decisions
 
@@ -42,6 +43,8 @@ What the site stores and contacts, from reading the code:
 - The USCIS page about which chart to use could not be opened. January says so, based on news reports.
 - Search words used to reach the web host in the page address (`?q=asylum`). They now sit after a `#`, which browsers never send. Filters you click, such as `?service=Asylum`, still reach the host, and the privacy page says so.
 - The "Unreviewed" paragraph on About was removed, because hidden listings are not shown.
+- Until a native speaker approves a language, its pages show one small line in the footer that says so. To remove it, change `false` to `true` in `TRANSLATIONS_CHECKED` in `site/js/config.js`.
+- Provider descriptions stay in English in all languages, and the page says so. County names are translated in Spanish ("Condado de Yolo"); in Chinese only Sacramento County is, as she asked.
 
 ## What needs Alessandra
 
@@ -49,3 +52,4 @@ What the site stores and contacts, from reading the code:
 - Check lawyer licenses on the State Bar site (list in `REVIEW.md`, part 3).
 - Open https://www.uscis.gov/visabulletininfo and confirm the January 2027 chart (step 5 in `MONTHLY-UPDATE.md`).
 - Show `LEGAL-REVIEW.md` to an attorney. Change the effective date on Privacy and Terms (key `legal.effective` in `i18n.js`) to the day you publish.
+- Find a native Spanish speaker and a native Chinese speaker to read the two review lists.

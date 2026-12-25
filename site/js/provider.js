@@ -102,7 +102,7 @@
     return description;
   }
 
-  // Provider details come from providers.json in English. On the Chinese page, mark them
+  // Provider details come from providers.json in English. On Spanish and Chinese pages, mark them
   // lang="en" so screen readers read them with an English voice.
   function markEnglish(node, value) {
     if (node && value && SacI18n.lang !== "en") {
@@ -183,7 +183,7 @@
     // Review status next, so people know how far to trust the details below.
     content.appendChild(window.SacProviderRow.statusLine(row));
 
-    // Provider details are never machine-translated: in Chinese, say they are shown in the original English.
+    // Provider details are never machine-translated: in other languages, say they are shown in the original English.
     if (SacI18n.lang !== "en") {
       content.appendChild(element("p", "provider-original-note small muted", t("provider.originalEnglish")));
     }
