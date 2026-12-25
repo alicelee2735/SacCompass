@@ -43,7 +43,6 @@ const SITE_LANGUAGES = [
         <nav class="language-switch" aria-label="${SITE_TEXT.languageNavigation}">
           <ul>${languageLinks}</ul>
         </nav>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">${SITE_TEXT.menu}</button>
         <nav class="site-nav" id="primary-navigation" aria-label="${SITE_TEXT.mainNavigation}">
           <ul>
             <li><a href="${link("directory.html")}"${current("directory.html")}>${SITE_TEXT.findHelp}</a></li>
@@ -83,32 +82,4 @@ const SITE_LANGUAGES = [
   if (skipLink) {
     skipLink.textContent = SITE_TEXT.skipTo;
   }
-
-  // Mobile menu: the button shows and hides the main navigation below the bar.
-  const menuButton = header.querySelector(".menu-button");
-  const navigation = header.querySelector(".site-nav");
-
-  function closeMenu() {
-    menuButton.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
-  }
-
-  menuButton.addEventListener("click", function () {
-    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    navigation.classList.toggle("is-open", !isOpen);
-  });
-
-  navigation.addEventListener("click", function (event) {
-    if (event.target.closest("a")) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      menuButton.focus();
-    }
-  });
 })();

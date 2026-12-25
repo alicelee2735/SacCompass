@@ -1,5 +1,5 @@
 // Builds one provider row for a result list: name, a meta line with the kind of help tag,
-// a short description (when there is one), labelled facts, then the review status.
+// a short description (when there is one), labelled facts, the phone and website links, then the review status.
 // Shared by the directory and the home page so both lists look the same.
 (function () {
   function element(tagName, className, text) {
@@ -20,24 +20,27 @@
     }
     list.appendChild(element("dt", "", label));
     const description = element("dd", "");
-    if (typeof value === "string") {
-      description.textContent = value;
-    } else {
-      description.appendChild(value);
-    }
+    description.textContent = value;
     list.appendChild(description);
   }
 
-  function websiteLink(row) {
-    if (!row.websiteUrl || !row.websiteHost) {
-      return null;
+  // The two things people do next: call, or open the website.
+  function contactLine(row) {
+    const line = element("p", "provider-row-contact");
+    if (row.phoneUrl) {
+      const call = element("a", "provider-row-phone", fillText(UI_TEXT.callNumber, { phone: row.phone }));
+      call.href = row.phoneUrl;
+      line.appendChild(call);
     }
-    const link = element("a", "", row.websiteHost);
-    link.href = row.websiteUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.appendChild(element("span", "visually-hidden", UI_TEXT.opensInNewTab));
-    return link;
+    if (row.websiteUrl && row.websiteHost) {
+      const link = element("a", "", UI_TEXT.website);
+      link.href = row.websiteUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.appendChild(element("span", "visually-hidden", ", " + row.name + UI_TEXT.opensInNewTab));
+      line.appendChild(link);
+    }
+    return line;
   }
 
   // The kind of help tag: "Legal help" (blue outline) or "Community help" (ink outline on stone).
@@ -96,9 +99,11 @@
     addFact(facts, row.servicesLabel, row.servicesList);
     addFact(facts, UI_TEXT.languages, row.languagesList);
     addFact(facts, UI_TEXT.cost, row.shownCost);
-    addFact(facts, UI_TEXT.website, websiteLink(row));
     if (facts.childElementCount) {
       item.appendChild(facts);
+    }
+    if (row.phoneUrl || row.websiteUrl) {
+      item.appendChild(contactLine(row));
     }
 
     // Unreviewed providers only appear while SHOW_UNREVIEWED is on, so the status is always meaningful.

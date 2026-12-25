@@ -8,6 +8,7 @@
     <script>try { localStorage.removeItem("sacLanguage"); } catch (error) {}</script>
     <script defer src="../../site/js/i18n.js"></script>
     <script defer src="../../site/js/labels.js"></script>
+    <script defer src="../../site/js/search-words.js"></script>
     <script defer src="../../site/js/directory-model.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
@@ -237,7 +238,7 @@
           alphaRow.href === "provider.html?id=alpha" &&
           alphaRow.locationLine === "Office: Sacramento, Sacramento County" &&
           alphaRow.servicesLine === "Citizenship · Family and green cards" &&
-          alphaRow.typeLine === "Nonprofit organization" &&
+          alphaRow.typeLine === "Nonprofit or public agency" &&
           alphaRow.costLabel === "Free" &&
           alphaRow.languagesLine === "English, Spanish" &&
           alphaRow.checkedLine === "Last checked Mar 3, 2026");
@@ -252,7 +253,7 @@
         assert("unreviewed row is labelled Unreviewed and hides cost", bravoRow.reviewLine === "Unreviewed" && bravoRow.shownCost === "");
         assert("reviewed row shows its cost", alphaRow.shownCost === "Free");
         assert("row meta line joins type, credential and place",
-          bravoRow.metaLine === "Law firm or private practice \u00b7 Licensed attorney \u00b7 Davis, Yolo County");
+          bravoRow.metaLine === "Licensed attorney \u00b7 Davis, Yolo County");
 
         const pageItems = Array.from({ length: 25 }, function (_, index) {
           return "item-" + (index + 1);
@@ -309,6 +310,7 @@
           lastVerified: "2026-03-03",
           sourceUrl: "https://example.org/about",
           website: "https://example.org",
+          phone: "916-555-0100",
           address: "123 Main Street",
           description: "Community support",
           eligibility: "Residents",
@@ -322,6 +324,7 @@
           lastVerified: "",
           sourceUrl: null,
           website: "https://example.org",
+          phone: "916-555-0100",
           address: "123 Main Street",
           description: "",
           eligibility: null,
@@ -338,7 +341,7 @@
         assert("date helper returns empty for a missing date", model.formatDate(null) === "");
         assert("missing fields treats empty arrays as missing",
           model.missingFields({ services: [], languages: [] }).join() ===
-            "providerType,lastVerified,sourceUrl,website,address,description,eligibility,cost,services,languages");
+            "providerType,lastVerified,sourceUrl,website,phone,address,description,eligibility,cost,services,languages");
         assert("missing fields returns none for a fully filled provider",
           model.missingFields(completeProvider).length === 0);
         assert("missing fields reports every empty field for a partly filled provider",
@@ -377,6 +380,7 @@
           });
         }
 
+        const SAC_CONFIG_PAGE_SIZE = 10;
         async function pageChecks() {
           const directory = await loadFrame("../../site/directory.html?hl=en");
           const doc = directory.contentDocument;
@@ -399,14 +403,14 @@
             return label.textContent;
           });
           assert("Kind of help is the first filter group",
-            cdoc.querySelector("#directory-filters").firstElementChild.id === "kind-filters");
+            cdoc.querySelector("#filter-panel").firstElementChild.id === "kind-filters");
           assert("Kind of help lists Legal help (n) and Community help (n) (" + kindLabels.join(", ") + ")",
             kindLabels.length === 2 && /^Legal help \(\d+\)$/.test(kindLabels[0]) && /^Community help \(\d+\)$/.test(kindLabels[1]));
           const communityBox = cdoc.querySelector('#kind-filters input[value="community"]');
           const rows = cdoc.querySelectorAll("#provider-results > li");
           const communityCount = Number(/\((\d+)\)/.exec(kindLabels[1])[1]);
           assert("?kind=community ticks Community help and shows only community rows",
-            communityBox.checked && rows.length === communityCount &&
+            communityBox.checked && rows.length === Math.min(communityCount, SAC_CONFIG_PAGE_SIZE) &&
             Array.from(rows).every(function (row) { return row.querySelector(".kind-tag-community"); }));
           assert("community rows show a description and a Services label",
             Array.from(rows).every(function (row) {

@@ -23,7 +23,6 @@ const SAC_STRINGS = {
   // ---------- Header and footer (every page) ----------
   "site.wordmark": { en: "SacCompass", "zh-Hans": "沙城指南针", note: "Chinese site name chosen by the owner. Also used in page titles, except the 404 title." },
   "site.skipTo": { en: "Skip to main content", "zh-Hans": "跳到主要内容" },
-  "site.menu": { en: "Menu", "zh-Hans": "菜单" },
   "site.mainNavigation": { en: "Main navigation", "zh-Hans": "主导航" },
   "site.languageNavigation": { en: "Language", "zh-Hans": "语言" },
   "site.findHelp": { en: "Find help", "zh-Hans": "寻找帮助" },
@@ -119,7 +118,7 @@ const SAC_STRINGS = {
   "cost.low_cost": { en: "Low-cost", "zh-Hans": "低收费" },
   "cost.paid": { en: "Paid", "zh-Hans": "收费" },
 
-  "type.NGO": { en: "Nonprofit organization", "zh-Hans": "非营利组织" },
+  "type.NGO": { en: "Nonprofit or public agency", es: "Organización sin fines de lucro o agencia pública", "zh-Hans": "非营利组织或公共机构" },
   "type.Law Firm": { en: "Law firm or private practice", "zh-Hans": "律师事务所或私人执业律师", note: "Private practice = 私人执业律师 (a lawyer working on their own)." },
 
   "county.Sacramento": { en: "Sacramento County", "zh-Hans": "萨克拉门托县", note: "Also written 沙加缅度县 (common in Cantonese-speaking communities)." },
@@ -207,7 +206,9 @@ const SAC_STRINGS = {
   "ui.costNotListed": { en: "Cost not listed", "zh-Hans": "未列出费用" },
   "ui.moreLanguages": { en: " and {count} more", "zh-Hans": "，另有 {count} 种" },
   "ui.lastChecked": { en: "Last checked {date}", "zh-Hans": "最近核实：{date}" },
+  "ui.callNumber": { en: "Call {phone}", es: "Llamar al {phone}", "zh-Hans": "拨打 {phone}" },
   "ui.checkDateNotRecorded": { en: "Check date not recorded", "zh-Hans": "未记录核实日期" },
+  "ui.searchWithout": { en: "Search again without {choice} ({count})", es: "Buscar sin {choice} ({count})", "zh-Hans": "去掉{choice}再搜索（{count} 家）", note: "A next step when nothing matches. {choice} is a filter name or the search words in quotation marks." },
 
   // ---------- Home page ----------
   "home.heading": { en: "Find immigration legal help in Greater Sacramento", "zh-Hans": "在大萨克拉门托地区寻找移民法律帮助" },
@@ -263,18 +264,10 @@ const SAC_STRINGS = {
   },
 
   // ---------- Directory page ----------
-  "directory.heading": { en: "Find immigration help", "zh-Hans": "寻找移民帮助" },
-  "directory.locationNote": {
-    en: "A listed office location does not confirm a provider's service area, eligibility, or current availability.",
-    "zh-Hans": "列出的办公地点并不代表该机构的服务地区、受理条件或目前能否提供服务。"
-  },
-  "directory.countiesNote": {
-    en: "SacCompass covers the seven counties of Greater Sacramento: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada. Counties appear in the filter once a provider there has been added.",
-    "zh-Hans": "沙城指南针覆盖大萨克拉门托地区的七个县：萨克拉门托县、Placer County、Yolo County、El Dorado County、Sutter County、Yuba County 和 Nevada County。某个县有服务机构加入名录后，该县才会出现在筛选条件中。",
-    note: "Sacramento County in Chinese; the other six in English, as in the county filter."
-  },
+  "directory.heading": { en: "Find immigration and community help", es: "Busque ayuda de inmigración y de la comunidad", "zh-Hans": "寻找移民与社区帮助" },
+  "directory.locationNote": { en: "SacCompass covers Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada counties. Call before you go: an office may serve only some areas or people.", es: "SacCompass cubre los condados de Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba y Nevada. Llame antes de ir: una oficina puede atender solo a ciertas zonas o personas.", "zh-Hans": "沙城指南针覆盖萨克拉门托县、Placer County、Yolo County、El Dorado County、Sutter County、Yuba County 和 Nevada County。前往之前请先致电：有些机构只服务特定地区或人群。" },
   "directory.filterPanel": { en: "Provider filters", "zh-Hans": "服务机构筛选条件" },
-  "directory.searchLabel": { en: "Search by name, city, service or language", "zh-Hans": "按名称、城市、服务类型或语言搜索" },
+  "directory.searchLabel": { en: "Search by need, name, city or language", es: "Busque por necesidad, nombre, ciudad o idioma", "zh-Hans": "按需求、名称、城市或语言搜索" },
   "directory.county": { en: "County", "zh-Hans": "县" },
   "directory.kindOfHelp": { en: "Kind of help", "zh-Hans": "帮助类型" },
   "directory.typeOfLegalHelp": { en: "Type of legal help", "zh-Hans": "法律帮助类型" },
@@ -285,13 +278,13 @@ const SAC_STRINGS = {
   },
   "directory.language": { en: "Language", "zh-Hans": "语言" },
   "directory.typeOfProvider": { en: "Type of provider", "zh-Hans": "机构类型" },
-  "directory.done": { en: "Done", "zh-Hans": "完成" },
+  "directory.done": { en: "Show results", es: "Ver resultados", "zh-Hans": "查看结果" },
   "directory.results": { en: "Provider results", "zh-Hans": "搜索结果" },
   "directory.order": { en: "Listed A to Z. Order does not rank providers.", "zh-Hans": "按英文名称字母顺序（A–Z）排列，顺序不代表排名。" },
   "directory.resultsView": { en: "Results view", "zh-Hans": "结果显示方式" },
   "directory.list": { en: "List", "zh-Hans": "列表" },
   "directory.map": { en: "Map", "zh-Hans": "地图" },
-  "directory.mapNote": { en: "The list below has the same information as the map.", "zh-Hans": "下方列表与地图中的信息相同。" },
+  "directory.mapNote": { en: "The map shows every result. The list below has the same providers, in pages of 10.", es: "El mapa muestra todos los resultados. La lista de abajo tiene los mismos proveedores, en páginas de 10.", "zh-Hans": "地图显示全部结果。下方列表包含相同的机构，每页 10 家。" },
   "directory.mapLegend": { en: "Map key", "zh-Hans": "图例" },
   "directory.mapLegendGroup": { en: "Number: several providers at one address", "zh-Hans": "数字：同一地址有多家服务机构" },
   "directory.mapLabel": { en: "Map of provider offices", "zh-Hans": "服务机构办公地点地图" },
@@ -299,8 +292,14 @@ const SAC_STRINGS = {
   "directory.resetMap": { en: "Reset map view", "zh-Hans": "重置地图视图" },
   "directory.loadError": { en: "We couldn't load the provider list. Please refresh the page.", "zh-Hans": "无法加载服务机构列表，请刷新页面。" },
   "directory.emptyTitle": { en: "No providers match these filters.", "zh-Hans": "没有符合这些筛选条件的服务机构。" },
-  "directory.emptyHint": { en: "Try removing a filter or searching by city.", "zh-Hans": "请尝试移除部分筛选条件，或按城市搜索。" },
+  "directory.emptyHint": { en: "You can try one of these:", es: "Puede probar una de estas opciones:", "zh-Hans": "您可以试试：" },
   "directory.pagination": { en: "Pagination", "zh-Hans": "分页" },
+  "directory.mapMissing": { en: "Not on the map because no address is public: {count}.", es: "No están en el mapa porque no tienen dirección pública: {count}.", "zh-Hans": "未在地图上显示（没有公开地址）：{count} 家。" },
+  "directory.searchHint": { en: "Try “green card”, “free lawyer” or “English class”.", es: "Pruebe “residencia”, “abogado gratis” o “clases de inglés”.", "zh-Hans": "例如：“绿卡”、“免费律师”或“英语课”。" },
+  "directory.countyWider": { en: "These offices are in another county, but say they serve a wider area:", es: "Estas oficinas están en otro condado, pero dicen que atienden una zona más amplia:", "zh-Hans": "以下机构位于其他县，但表示服务范围更广：" },
+  "directory.countyNoLegal": { en: "We have not found an immigration legal office in {county} that we can list yet.", es: "Todavía no hemos encontrado una oficina legal de inmigración en {county} que podamos incluir.", "zh-Hans": "我们目前还没有在 {county} 找到可以收录的移民法律服务机构。" },
+  "directory.countyStatewide": { en: "DOJ list of recognized organizations, by state", es: "Lista del Departamento de Justicia de organizaciones reconocidas, por estado", "zh-Hans": "美国司法部认可机构名单（按州排列）" },
+  "directory.countySeeSacramento": { en: "Legal help in Sacramento County", es: "Ayuda legal en el condado de Sacramento", "zh-Hans": "萨克拉门托县的法律帮助" },
 
   // Map view (directory page)
   "map.popupNote": {
@@ -346,15 +345,14 @@ const SAC_STRINGS = {
   "provider.stateBar": { en: "State Bar of California", "zh-Hans": "加州律师协会" },
   "provider.and": { en: " and ", "zh-Hans": "和" },
   "provider.dojRoster": { en: "DOJ roster", "zh-Hans": "美国司法部名单" },
-  "provider.notConfirmed": { en: "Not yet confirmed", "zh-Hans": "尚未确认" },
+  "provider.notConfirmed": { en: "Not listed. Ask when you call.", es: "No aparece. Pregunte cuando llame.", "zh-Hans": "未列出，致电时请询问。" },
   "provider.atAGlance": { en: "At a glance", "zh-Hans": "概览" },
   "provider.eligibility": { en: "Who can use this service", "zh-Hans": "服务对象", note: "Eligibility is 服务对象 here and 受理条件 in sentences. Please check you are happy with both." },
   "provider.office": { en: "Office", "zh-Hans": "办公地址" },
   "provider.serviceArea": { en: "Service area", "zh-Hans": "服务地区" },
   "provider.helpOffered": { en: "Help offered", "zh-Hans": "提供的帮助" },
   "provider.servicesNotConfirmed": { en: "Services not yet confirmed.", "zh-Hans": "服务内容尚未确认。" },
-  "provider.visitWebsite": { en: "Visit website (opens in a new tab)", "zh-Hans": "访问网站（在新标签页打开）" },
-  "provider.noWebsite": { en: "No website listed.", "zh-Hans": "未列出网站。" },
+  "provider.visitWebsite": { en: "Visit website", es: "Visitar el sitio web", "zh-Hans": "访问网站" },
   "provider.checking": { en: "Checking this listing", "zh-Hans": "本条目的核实情况" },
   "provider.lastChecked": { en: "Last checked {date}.", "zh-Hans": "最近核实：{date}。" },
   "provider.noCheckDate": { en: "Check date not recorded.", "zh-Hans": "未记录核实日期。" },
@@ -372,6 +370,11 @@ const SAC_STRINGS = {
   "provider.notFoundLink": { en: "Find help in the directory", "zh-Hans": "在名录中寻找帮助" },
   "provider.unavailable": { en: "Provider details unavailable", "zh-Hans": "无法显示服务机构信息" },
   "provider.unavailableText": { en: "We could not load this listing. Please refresh the page.", "zh-Hans": "无法加载此条目，请刷新页面。" },
+  "provider.directions": { en: "Get directions", es: "Cómo llegar", "zh-Hans": "查看路线" },
+  "provider.phone": { en: "Phone", es: "Teléfono", "zh-Hans": "电话" },
+  "provider.printedFrom": { en: "Printed from SacCompass: {address}. Details can change. Call before you go.", es: "Impreso de SacCompass: {address}. Los datos pueden cambiar. Llame antes de ir.", "zh-Hans": "打印自沙城指南针：{address}。信息可能会有变动，前往之前请先致电。" },
+  "provider.print": { en: "Print this page", es: "Imprimir esta página", "zh-Hans": "打印此页" },
+  "provider.metaDescription": { en: "{name}: {kind} in {place}. Phone, address, services, languages and cost.", es: "{name}: {kind} en {place}. Teléfono, dirección, servicios, idiomas y costo.", "zh-Hans": "{name}：{kind}，位于 {place}。查看电话、地址、服务内容、语言和费用。" },
 
   // ---------- Visa Bulletin page ----------
   "visaBulletin.heading": { en: "Visa Bulletin: green card dates", "zh-Hans": "排期公告板：绿卡排期" },
@@ -395,7 +398,7 @@ const SAC_STRINGS = {
   },
   "visaBulletin.dateLabel": { en: "Priority date", "zh-Hans": "优先日期" },
   "visaBulletin.checkButton": { en: "Check", "zh-Hans": "查询" },
-  "visaBulletin.chartsHeading": { en: "This month's dates", "zh-Hans": "本月排期" },
+  "visaBulletin.chartsHeading": { en: "This month's dates", es: "Fechas de este mes", "zh-Hans": "本月排期" },
   "visaBulletin.chartNav": { en: "Chart", "zh-Hans": "排期表" },
   "visaBulletin.familyGroup": { en: "Family-sponsored", "zh-Hans": "亲属移民" },
   "visaBulletin.employmentGroup": { en: "Employment-based", "zh-Hans": "职业移民" },
@@ -517,6 +520,36 @@ const SAC_STRINGS = {
   "visaBulletin.category.EB5-RURAL": { en: "Investors: rural set-aside", "zh-Hans": "投资移民：农村地区预留名额" },
   "visaBulletin.category.EB5-HU": { en: "Investors: high-unemployment set-aside", "zh-Hans": "投资移民：高失业率地区预留名额" },
   "visaBulletin.category.EB5-INFRA": { en: "Investors: infrastructure set-aside", "zh-Hans": "投资移民：基础设施项目预留名额" },
+  "visaBulletin.staleTitle": { en: "This may be out of date.", es: "Esta información puede estar desactualizada.", "zh-Hans": "此信息可能已过期。" },
+  "visaBulletin.checkNoteTwice": {
+    en: "Typed from the State Department PDF and checked against it twice.",
+    es: "Copiado del PDF del Departamento de Estado y comparado dos veces con él.",
+    "zh-Hans": "根据美国国务院发布的 PDF 录入，并与原文核对了两遍。"
+  },
+  "visaBulletin.staleLink": { en: "See the official Visa Bulletin.", es: "Vea el Boletín de Visas oficial.", "zh-Hans": "查看官方排期公告板。" },
+  "visaBulletin.staleText": {
+    en: " These dates are for {shown}, and it is now {now}. ",
+    es: " Estas fechas son de {shown} y ya estamos en {now}. ",
+    "zh-Hans": "这里显示的是{shown}的排期，而现在是{now}。"
+  },
+  "visaBulletin.nextShowing": {
+    en: "You are looking at {month}. These dates have not started yet. ",
+    es: "Está viendo {month}. Estas fechas todavía no están en vigor. ",
+    "zh-Hans": "您正在查看{month}的排期，尚未生效。"
+  },
+  "visaBulletin.nextReady": { en: "The dates for {month} are already published. ", es: "Las fechas de {month} ya están publicadas. ", "zh-Hans": "{month}的排期已经公布。" },
+  "visaBulletin.chartsHeadingMonth": { en: "Dates for {month}", es: "Fechas de {month}", "zh-Hans": "{month}排期" },
+  "visaBulletin.seeMonth": { en: "See {month}", es: "Ver {month}", "zh-Hans": "查看{month}" },
+  "visaBulletin.scrollHint": {
+    en: "Slide the table sideways to see China, India, Mexico and the Philippines.",
+    es: "Deslice la tabla hacia los lados para ver China, India, México y Filipinas.",
+    "zh-Hans": "左右滑动表格，可查看中国、印度、墨西哥和菲律宾的排期。"
+  },
+  "visaBulletin.explainUnconfirmed": {
+    en: "News reports say USCIS will accept the {chart} chart from applicants inside the U.S. in {month}. We could not check this on the USCIS page. Please confirm it here: ",
+    es: "Según las noticias, USCIS aceptará la tabla de {chart} de quienes solicitan dentro de EE. UU. en {month}. No pudimos comprobarlo en la página de USCIS. Confírmelo aquí: ",
+    "zh-Hans": "据新闻报道，美国移民局（USCIS）在{month}接受美国境内的申请人使用{chart}递交申请。我们未能在 USCIS 网站上核实，请在此确认："
+  },
 
   // ---------- About page ----------
   "about.heading": { en: "About SacCompass", "zh-Hans": "关于沙城指南针" },

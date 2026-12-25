@@ -15,6 +15,9 @@
   const activeFilters = document.getElementById("active-filters");
   const pagination = document.getElementById("pagination");
   const mapPanel = document.getElementById("map-panel");
+  const countyNote = document.getElementById("county-note");
+  const relaxList = document.getElementById("relax-list");
+  const mapNote = document.getElementById("map-note");
   const originalNote = document.getElementById("results-original-note");
 
   // Provider details stay in English; say so once above the list in other languages.
@@ -123,10 +126,8 @@
     });
 
     Object.keys(COUNTY_LABELS).forEach(function (tag) {
-      const count = counts.county[tag];
-      if (count > 0) {
-        addFilterOption(countyContainer, "county", tag, COUNTY_LABELS[tag], count);
-      }
+      // All seven counties are listed, also those with 0, so nobody has to wonder if we forgot one.
+      addFilterOption(countyContainer, "county", tag, COUNTY_LABELS[tag], counts.county[tag]);
     });
     updateLanguageToggle();
   }
@@ -357,6 +358,108 @@
     pagination.appendChild(createPaginationButton(UI_TEXT.next, page.page + 1, page.page === page.pageCount));
   }
 
+  // The active values of one filter group, in the reader's language.
+  function groupNames(group) {
+    const labels = { kind: HELP_TYPE_LABELS, service: SERVICE_LABELS, cost: COST_LABELS, type: TYPE_LABELS, county: COUNTY_LABELS };
+    return state.filters[group].map(function (value) {
+      return group === "lang" ? SacI18n.languageName(value) : labels[group][value];
+    }).join(UI_TEXT.listSeparator);
+  }
+
+  // Nothing matches: offer the same search without one of the choices, with the number it would find.
+  function renderRelaxations() {
+    relaxList.replaceChildren();
+    window.SacDirectory.relaxations(providers, state.filters).slice(0, 3).forEach(function (option) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "text-button";
+      button.textContent = fillText(UI_TEXT.searchWithout, {
+        choice: option.key === "q" ? "“" + state.filters.q.trim() + "”" : groupNames(option.key),
+        count: option.count
+      });
+      button.addEventListener("click", function () {
+        state = window.SacDirectory.nextFilterState(state, option.filters);
+        syncControls();
+        updateUrl();
+        renderResults(true);
+        resultsHeading.focus();
+      });
+      item.appendChild(button);
+      relaxList.appendChild(item);
+    });
+  }
+
+  function link(text, href, external) {
+    const node = document.createElement("a");
+    node.href = href;
+    node.textContent = text;
+    if (external) {
+      node.target = "_blank";
+      node.rel = "noopener noreferrer";
+      node.appendChild(Object.assign(document.createElement("span"), {
+        className: "visually-hidden", textContent: UI_TEXT.opensInNewTab
+      }));
+    }
+    return node;
+  }
+
+  // A chosen county without a legal office: say so, and point to offices that serve a wider area.
+  function renderCountyNote() {
+    const wantsLegal = !state.filters.kind.length || state.filters.kind.includes("legal");
+    const emptyCounties = state.filters.county.filter(function (county) {
+      return !providers.some(function (provider) {
+        return provider.county === county && window.SacDirectory.helpTypeOf(provider) === "legal";
+      });
+    });
+    countyNote.hidden = !(wantsLegal && emptyCounties.length);
+    countyNote.replaceChildren();
+    if (countyNote.hidden) {
+      return;
+    }
+
+    const title = document.createElement("p");
+    title.className = "provider-credential-title";
+    title.textContent = t("directory.countyNoLegal", {
+      county: emptyCounties.map(function (county) { return COUNTY_LABELS[county]; }).join(UI_TEXT.listSeparator)
+    });
+    countyNote.appendChild(title);
+
+    const nearby = new Map();
+    emptyCounties.forEach(function (county) {
+      window.SacDirectory.wideLegalHelp(providers, county).forEach(function (provider) {
+        nearby.set(provider.id, provider);
+      });
+    });
+    if (nearby.size) {
+      const intro = document.createElement("p");
+      intro.textContent = t("directory.countyWider");
+      const list = document.createElement("ul");
+      nearby.forEach(function (provider) {
+        const item = document.createElement("li");
+        item.appendChild(link(provider.name, window.SacDirectory.rowModel(provider).href));
+        list.appendChild(item);
+      });
+      countyNote.append(intro, list);
+    }
+    const more = document.createElement("p");
+    more.append(
+      link(t("directory.countySeeSacramento"), SacI18n.href("directory.html?kind=legal&county=Sacramento")),
+      " · ",
+      link(t("directory.countyStatewide"), SAC_CONFIG.LINKS.DOJ_ROSTER, true)
+    );
+    countyNote.appendChild(more);
+  }
+
+  // The map shows every match, the list shows one page. Say so, and count listings with no public address.
+  function renderMapNote(matchingProviders) {
+    const hiddenCount = matchingProviders.filter(function (provider) {
+      return !Number.isFinite(provider.lat) || !Number.isFinite(provider.lng);
+    }).length;
+    mapNote.textContent = t("directory.mapNote") +
+      (hiddenCount ? " " + t("directory.mapMissing", { count: hiddenCount }) : "");
+  }
+
   function renderResults(updateMap) {
     const matchingProviders = window.SacDirectory.filterProviders(providers, state.filters);
     const page = window.SacDirectory.paginate(matchingProviders, state.page, SAC_CONFIG.PAGE_SIZE);
@@ -375,6 +478,11 @@
     page.items.forEach(function (provider) {
       resultsList.appendChild(window.SacProviderRow.create(provider, 3));
     });
+    if (!matchingProviders.length) {
+      renderRelaxations();
+    }
+    renderCountyNote();
+    renderMapNote(matchingProviders);
     updateActiveFilters();
     updateMobileControls();
     renderPagination(page);
@@ -423,10 +531,6 @@
   }
 
   function focusSearch() {
-    // Below the sidebar breakpoint the filters are collapsed, so open them first.
-    if (!window.matchMedia("(min-width: 900px)").matches) {
-      toggleFilterPanel(true);
-    }
     searchInput.focus();
   }
 
@@ -448,6 +552,8 @@
   filterForm.addEventListener("submit", function (event) {
     event.preventDefault();
     setFiltersFromControls();
+    // On a phone, Enter also closes the keyboard so the results are visible.
+    searchInput.blur();
   });
 
   filterForm.addEventListener("input", function (event) {
@@ -584,6 +690,7 @@
       resultsError.hidden = false;
       activeFilters.hidden = true;
       emptyState.hidden = true;
+      countyNote.hidden = true;
       resultsList.hidden = true;
       pagination.hidden = true;
     });

@@ -84,7 +84,7 @@
           return i18n.t("county." + county, null, "zh-Hans") === county + " County";
         }));
         assert("the county sentences list the other counties in English",
-          ["directory.countiesNote", "about.counties"].every(function (key) {
+          ["directory.locationNote", "about.counties"].every(function (key) {
             const text = strings[key]["zh-Hans"];
             return /萨克拉门托县/.test(text) && otherCounties.every(function (county) { return text.indexOf(county + " County") >= 0; });
           }));

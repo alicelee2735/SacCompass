@@ -117,16 +117,70 @@
     return section;
   }
 
-  function renderProvider(provider) {
+  // Call, directions, website and print: the first thing on the page after the name.
+  function addActions(provider, row) {
+    const actions = element("div", "provider-actions");
+    if (row.phoneUrl) {
+      const call = element("a", "button button-primary", fillText(UI_TEXT.callNumber, { phone: row.phone }));
+      call.href = row.phoneUrl;
+      actions.appendChild(call);
+    }
+    if (row.directionsUrl) {
+      const directions = element("a", "button button-secondary", t("provider.directions"));
+      addExternalAttributes(directions, row.directionsUrl);
+      directions.appendChild(element("span", "visually-hidden", UI_TEXT.opensInNewTab));
+      actions.appendChild(directions);
+    }
+    if (row.websiteUrl) {
+      const website = element("a", "button button-secondary", t("provider.visitWebsite"));
+      addExternalAttributes(website, row.websiteUrl);
+      website.appendChild(element("span", "visually-hidden", UI_TEXT.opensInNewTab));
+      actions.appendChild(website);
+    }
+    return actions;
+  }
+
+  // A smaller link-style button, so it does not compete with Call and Directions.
+  function addPrintButton() {
+    const button = element("button", "text-button provider-print", t("provider.print"));
+    button.type = "button";
+    button.addEventListener("click", function () {
+      window.print();
+    });
+    return button;
+  }
+
+  // Each provider gets its own tab title, description and share text.
+  function setPageDetails(provider, row) {
     document.title = provider.name + " | " + t("site.wordmark");
+    const summary = t("provider.metaDescription", {
+      name: provider.name,
+      kind: row.helpTypeLabel,
+      place: [provider.city, COUNTY_LABELS[provider.county]].filter(Boolean).join(", ")
+    });
+    [
+      ['meta[name="description"]', summary],
+      ['meta[property="og:title"]', document.title],
+      ['meta[property="og:description"]', summary]
+    ].forEach(function (entry) {
+      const tag = document.querySelector(entry[0]);
+      if (tag) {
+        tag.setAttribute("content", entry[1]);
+      }
+    });
+  }
+
+  function renderProvider(provider) {
     heading.textContent = provider.name;
     const row = window.SacDirectory.rowModel(provider);
     // The "Legal help" or "Community help" tag, then type, credential and place.
     metaLine.replaceChildren.apply(metaLine,
       Array.from(window.SacProviderRow.metaLine(row, "").childNodes));
     metaLine.hidden = false;
+    setPageDetails(provider, row);
 
-    // Review status first, so people know how far to trust the details below.
+    content.appendChild(addActions(provider, row));
+    // Review status next, so people know how far to trust the details below.
     content.appendChild(window.SacProviderRow.statusLine(row));
 
     // Provider details are never machine-translated: in Chinese, say they are shown in the original English.
@@ -149,6 +203,12 @@
     // Imported cost data is unverified, so cost is only shown once a provider is reviewed.
     const cost = row.shownCost;
     const languages = row.languagesList;
+    let phoneValue = null;
+    if (row.phoneUrl) {
+      phoneValue = element("a", "", row.phone);
+      phoneValue.href = row.phoneUrl;
+    }
+    addDefinitionRow(facts, t("provider.phone"), row.phoneUrl ? row.phone : "", phoneValue);
     addDefinitionRow(facts, UI_TEXT.cost, cost);
     addDefinitionRow(facts, UI_TEXT.languages, languages);
     [
@@ -187,16 +247,6 @@
       help.appendChild(element("p", "muted", t("provider.servicesNotConfirmed")));
     }
 
-    const websiteAction = element("div", "provider-website-action");
-    if (website) {
-      const link = element("a", "button button-primary", t("provider.visitWebsite"));
-      addExternalAttributes(link, website);
-      websiteAction.appendChild(link);
-    } else {
-      websiteAction.appendChild(element("p", "muted", t("provider.noWebsite")));
-    }
-    content.appendChild(websiteAction);
-
     const checking = addSection(content, t("provider.checking"), "provider-checking");
     let checkText = "";
     if (provider.lastVerified) {
@@ -227,6 +277,12 @@
       report.href = "mailto:" + SAC_CONFIG.CONTACT_EMAIL + "?subject=" + subject;
       checking.appendChild(report);
     }
+
+    content.appendChild(addPrintButton());
+    // Only on paper: where the sheet came from.
+    content.appendChild(element("p", "print-only", t("provider.printedFrom", {
+      address: window.location.origin + window.location.pathname + "?id=" + provider.id
+    })));
   }
 
   function showNotFound() {
