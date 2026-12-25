@@ -52,15 +52,15 @@ const SAC_STRINGS = {
   // ---------- Page titles and descriptions (browser tab and search results) ----------
   "meta.home.title": { en: "SacCompass | Immigration help in Sacramento", es: "SacCompass | Ayuda de inmigración en Sacramento", "zh-Hans": "沙城指南针 | 萨克拉门托移民帮助" },
   "meta.home.description": {
-    en: "Compare immigration legal help and citizenship services in Sacramento by services, cost, and who they serve.",
-    es: "Compare la ayuda legal de inmigración y los servicios de ciudadanía en Sacramento por servicios, costo y a quién atienden.",
-    "zh-Hans": "按服务内容、费用和服务对象，比较萨克拉门托的移民法律帮助和入籍服务。"
+    en: "Free directory of immigration legal help and community help in Greater Sacramento. Compare services, cost and languages. No account needed.",
+    es: "Directorio gratuito de ayuda legal de inmigración y ayuda comunitaria en la región de Sacramento. Compare servicios, costo e idiomas. No necesita cuenta.",
+    "zh-Hans": "大萨克拉门托地区移民法律帮助与社区服务的免费名录。可比较服务内容、费用和语言，无需注册。"
   },
   "meta.directory.title": { en: "Find help | SacCompass", es: "Buscar ayuda | SacCompass", "zh-Hans": "寻找帮助 | 沙城指南针" },
   "meta.directory.description": {
-    en: "Find immigration legal help and citizenship services in Greater Sacramento.",
-    es: "Encuentre ayuda legal de inmigración y servicios de ciudadanía en la región de Sacramento.",
-    "zh-Hans": "在大萨克拉门托地区寻找移民法律帮助和入籍服务。"
+    en: "Search immigration lawyers, nonprofits and community help in Greater Sacramento by need, county, language and cost.",
+    es: "Busque abogados de inmigración, organizaciones sin fines de lucro y ayuda comunitaria en la región de Sacramento por necesidad, condado, idioma y costo.",
+    "zh-Hans": "按需求、县、语言和费用，搜索大萨克拉门托地区的移民律师、非营利机构和社区服务。"
   },
   "meta.provider.title": { en: "Provider | SacCompass", es: "Proveedor | SacCompass", "zh-Hans": "服务机构 | 沙城指南针" },
   "meta.provider.description": { en: "Provider information from SacCompass.", es: "Información del proveedor en SacCompass.", "zh-Hans": "沙城指南针提供的服务机构信息。" },
@@ -107,6 +107,11 @@ const SAC_STRINGS = {
     "zh-Hans": "如何更正、更新或移除您在沙城指南针上的条目。收录完全免费。"
   },
   "meta.providers.title": { en: "For providers | SacCompass", es: "Para proveedores | SacCompass", "zh-Hans": "致服务机构 | 沙城指南针" },
+  "meta.notFound.description": {
+    en: "This page does not exist. Go to the SacCompass home page or directory.",
+    es: "Esta página no existe. Vaya a la página de inicio o al directorio de SacCompass.",
+    "zh-Hans": "此页面不存在。请前往沙城指南针首页或机构名录。"
+  },
 
   // ---------- Types of help (filters, home page, provider rows) ----------
   "service.Citizenship": { en: "Citizenship", es: "Ciudadanía", "zh-Hans": "入籍", note: "入籍 = naturalization; 公民身份 is the other common wording." },

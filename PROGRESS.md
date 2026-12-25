@@ -21,16 +21,32 @@ What the site stores and contacts, from reading the code:
 | Map images | tile.openstreetmap.org, only in Map view |
 | Directions | google.com/maps, only when tapped |
 | Reports | an email the visitor sends to cli@immimap.org |
-- **Phase 5, Spanish and Chinese.** All 439 texts exist in English, Spanish ("usted") and Simplified Chinese. Review lists: `tools/translations/es-review.csv` and `zh-Hans-review.csv` (with two empty columns for the reviewer).
+- **Phase 5, Spanish and Chinese.** All 440 texts exist in English, Spanish ("usted") and Simplified Chinese. Review lists: `tools/translations/es-review.csv` and `zh-Hans-review.csv` (with two empty columns for the reviewer).
 - **Phase 6, get ready to be found.** Every page has its own title, description and share picture. Provider pages set their own title and description. `launch/DOMAIN.md` compares the web addresses. The search engine switch is ready but **not turned on**.
 
 ### When to turn on search engines
 
 Turn them on after these three are settled: the listings in `REVIEW.md`, the legal pages, and the web address. Then run `node tools/go-public.js https://YOUR-ADDRESS`. It shows the changes first and only makes them with `--write`. It removes `noindex`, restores the sitemap line in `robots.txt`, and lists every page and published provider in the sitemap.
 
+- **Phase 7, tests and launch kit.** Everything in `launch/` is a draft. Nothing was sent or posted.
+
+### What was tested (December 25, 2026, in Chrome, with all 48 listings switched on)
+
+- All 11 page views in the three languages: every inside link opens, no JavaScript errors, no problems found by the axe accessibility checker (which includes contrast).
+- Keyboard: Tab reaches every link and button, and each one shows a focus ring. The calendar button in the date box lost its ring; that is fixed.
+- 200% zoom, 360 px and 320 px wide: nothing runs off the side.
+- Slow connection (about 400 kbit/s, files not compressed): first text after 3 to 4 seconds. If the data does not load, the page says so. Without JavaScript, the directory asks for it in three languages.
+- All five test pages in `tools/tests/` pass. `page-tests.html` is new: it opens every page in three languages, checks links, and uses the search, filters, map, and date check.
+
+### What was not tested
+
+- Real phones, Safari, Firefox and real screen readers.
+- The street map picture. The test computer cannot reach OpenStreetMap. The pins do show.
+- Links to other websites were read one by one during research, but some sites block automatic checks. Click the State Bar, DOJ and travel.state.gov links once yourself.
+
 ## Next
 
-- Phase 7, tests and launch kit.
+- Alessandra reviews. Then publish only when she says so.
 
 ## Decisions
 
@@ -54,6 +70,7 @@ Turn them on after these three are settled: the listings in `REVIEW.md`, the leg
 
 ## What needs Alessandra
 
+- Say yes before anything is pushed or published.
 - Tick `REVIEW.md`.
 - Check lawyer licenses on the State Bar site (list in `REVIEW.md`, part 3).
 - Open https://www.uscis.gov/visabulletininfo and confirm the January 2027 chart (step 5 in `MONTHLY-UPDATE.md`).
@@ -61,3 +78,4 @@ Turn them on after these three are settled: the listings in `REVIEW.md`, the leg
 - Find a native Spanish speaker and a native Chinese speaker to read the two review lists.
 - Decide on the web address (`launch/DOMAIN.md`).
 - **Send a test message to cli@immimap.org.** It stops working if the immimap.org domain lapses.
+- Open the site on your own phone, and look at the map there.

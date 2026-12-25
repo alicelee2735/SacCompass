@@ -47,6 +47,7 @@ The review page and the browser tests live outside this folder, in `tools/` at t
 - `tools/tests/visa-bulletin-tests.html` — browser-run tests for the Visa Bulletin model and data.
 - `tools/tests/i18n-tests.html` — browser-run tests for the translation layer, and a check that the English in `i18n.js` matches the HTML.
 - `tools/tests/search-tests.html` — browser-run tests for search words, typos, phone links, and every filter alone and in pairs.
+- `tools/tests/page-tests.html` — opens every page in three languages, checks links and presses the buttons. Takes about 20 seconds.
 - `tools/go-public.js` — turns search engines on. Read the top of the file first.
 - `tools/translations/es-review.csv` and `zh-Hans-review.csv` — every English string with its translation, for review. Rebuild it after changing `i18n.js` with `node tools/translations/export-review-csv.js` (from the repository root).
 

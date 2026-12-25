@@ -158,6 +158,7 @@ a:focus-visible {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+input[type="date"]:focus-within, /* Keeps the ring while the calendar icon inside the box has focus. */
 [tabindex]:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 0;
