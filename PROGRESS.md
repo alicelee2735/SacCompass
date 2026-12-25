@@ -22,10 +22,15 @@ What the site stores and contacts, from reading the code:
 | Directions | google.com/maps, only when tapped |
 | Reports | an email the visitor sends to cli@immimap.org |
 - **Phase 5, Spanish and Chinese.** All 439 texts exist in English, Spanish ("usted") and Simplified Chinese. Review lists: `tools/translations/es-review.csv` and `zh-Hans-review.csv` (with two empty columns for the reviewer).
+- **Phase 6, get ready to be found.** Every page has its own title, description and share picture. Provider pages set their own title and description. `launch/DOMAIN.md` compares the web addresses. The search engine switch is ready but **not turned on**.
+
+### When to turn on search engines
+
+Turn them on after these three are settled: the listings in `REVIEW.md`, the legal pages, and the web address. Then run `node tools/go-public.js https://YOUR-ADDRESS`. It shows the changes first and only makes them with `--write`. It removes `noindex`, restores the sitemap line in `robots.txt`, and lists every page and published provider in the sitemap.
 
 ## Next
 
-- Phase 6, get ready to be found.
+- Phase 7, tests and launch kit.
 
 ## Decisions
 
@@ -45,6 +50,7 @@ What the site stores and contacts, from reading the code:
 - The "Unreviewed" paragraph on About was removed, because hidden listings are not shown.
 - Until a native speaker approves a language, its pages show one small line in the footer that says so. To remove it, change `false` to `true` in `TRANSLATIONS_CHECKED` in `site/js/config.js`.
 - Provider descriptions stay in English in all languages, and the page says so. County names are translated in Spanish ("Condado de Yolo"); in Chinese only Sacramento County is, as she asked.
+- When someone shares a provider link in a chat, the preview shows the general SacCompass text, because chat apps do not run JavaScript. The tab title and Google are fine. Fixing this needs one HTML file per provider, which felt like too much for now.
 
 ## What needs Alessandra
 
@@ -53,3 +59,5 @@ What the site stores and contacts, from reading the code:
 - Open https://www.uscis.gov/visabulletininfo and confirm the January 2027 chart (step 5 in `MONTHLY-UPDATE.md`).
 - Show `LEGAL-REVIEW.md` to an attorney. Change the effective date on Privacy and Terms (key `legal.effective` in `i18n.js`) to the day you publish.
 - Find a native Spanish speaker and a native Chinese speaker to read the two review lists.
+- Decide on the web address (`launch/DOMAIN.md`).
+- **Send a test message to cli@immimap.org.** It stops working if the immimap.org domain lapses.

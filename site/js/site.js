@@ -84,6 +84,12 @@ const SITE_LANGUAGES = [
     </div>
   `;
 
+  // Contact links in the page text use the address from config.js, so it only has to change in one place.
+  document.querySelectorAll("a.contact-email").forEach(function (contactLink) {
+    contactLink.href = "mailto:" + SAC_CONFIG.CONTACT_EMAIL;
+    contactLink.textContent = SAC_CONFIG.CONTACT_EMAIL;
+  });
+
   // The directory changes its URL as filters change, so build the language link when it is clicked.
   header.querySelectorAll(".language-switch a").forEach(function (languageLink) {
     languageLink.addEventListener("click", function () {

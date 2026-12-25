@@ -821,9 +821,9 @@ const SAC_STRINGS = {
   },
   "privacyPage.emailHeading": { en: "If you email us", es: "Si nos escribe un correo", "zh-Hans": "如果您给我们发电子邮件" },
   "privacyPage.emailDelete": {
-    en: "To see, correct or delete an email you sent us, write to <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
-    es: "Para ver, corregir o borrar un correo que nos envió, escriba a <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
-    "zh-Hans": "如需查看、更正或删除您发给我们的邮件，请写信至 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
+    en: "To see, correct or delete an email you sent us, write to <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    es: "Para ver, corregir o borrar un correo que nos envió, escriba a <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    "zh-Hans": "如需查看、更正或删除您发给我们的邮件，请写信至 <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
     note: "Contains HTML. Keep the tags."
   },
   "privacyPage.emailWarn": {
@@ -839,9 +839,9 @@ const SAC_STRINGS = {
   },
   "privacyPage.dntHeading": { en: "Do Not Track", es: "No rastrear (Do Not Track)", "zh-Hans": "请勿跟踪（Do Not Track）" },
   "privacyPage.changesText": {
-    en: "If we change this policy, we will post the new version here with a new date. Questions: <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
-    es: "Si cambiamos esta política, publicaremos aquí la nueva versión con otra fecha. Preguntas: <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
-    "zh-Hans": "如果我们修改本政策，会在此处发布新版本并更新日期。如有疑问，请联系 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
+    en: "If we change this policy, we will post the new version here with a new date. Questions: <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    es: "Si cambiamos esta política, publicaremos aquí la nueva versión con otra fecha. Preguntas: <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    "zh-Hans": "如果我们修改本政策，会在此处发布新版本并更新日期。如有疑问，请联系 <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
     note: "Contains HTML. Keep the tags."
   },
   "privacyPage.changesHeading": { en: "Changes and contact", es: "Cambios y contacto", "zh-Hans": "变更与联系方式" },
@@ -910,9 +910,9 @@ const SAC_STRINGS = {
     "zh-Hans": "在法律允许的范围内，对于因使用或依赖本网站，或因本网站所列服务机构而造成的损失，沙城指南针及其运营者不承担责任。有些权利依法不得限制，本条款不会剥夺您的这些权利。"
   },
   "termsPage.contactText": {
-    en: "If these terms change, we will post the new version here with a new date. Questions: <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
-    es: "Si estos términos cambian, publicaremos aquí la nueva versión con otra fecha. Preguntas: <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
-    "zh-Hans": "如果本条款有变更，我们会在此处发布新版本并更新日期。如有疑问，请联系 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
+    en: "If these terms change, we will post the new version here with a new date. Questions: <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    es: "Si estos términos cambian, publicaremos aquí la nueva versión con otra fecha. Preguntas: <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>.",
+    "zh-Hans": "如果本条款有变更，我们会在此处发布新版本并更新日期。如有疑问，请联系 <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>。",
     note: "Contains HTML. Keep the tags."
   },
   "termsPage.contactHeading": { en: "Changes and contact", es: "Cambios y contacto", "zh-Hans": "变更与联系方式" },
@@ -970,9 +970,9 @@ const SAC_STRINGS = {
     "zh-Hans": "我们用键盘和自动化工具自行测试了网站，但尚未请日常使用屏幕阅读器的人士测试。"
   },
   "accessibilityPage.reportText": {
-    en: "Email <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>. Tell us the page, what you tried to do, and the device or tool you use. If you need something from this site in another format, ask us.",
-    es: "Escriba a <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>. Díganos qué página era, qué intentaba hacer y qué dispositivo o herramienta usa. Si necesita algo de este sitio en otro formato, pídanoslo.",
-    "zh-Hans": "请发送电子邮件至 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>，告诉我们是哪个页面、您想做什么，以及您使用的设备或工具。如果您需要以其他格式获取本网站的内容，请告诉我们。",
+    en: "Email <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>. Tell us the page, what you tried to do, and the device or tool you use. If you need something from this site in another format, ask us.",
+    es: "Escriba a <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>. Díganos qué página era, qué intentaba hacer y qué dispositivo o herramienta usa. Si necesita algo de este sitio en otro formato, pídanoslo.",
+    "zh-Hans": "请发送电子邮件至 <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>，告诉我们是哪个页面、您想做什么，以及您使用的设备或工具。如果您需要以其他格式获取本网站的内容，请告诉我们。",
     note: "Contains HTML. Keep the tags."
   },
   "accessibilityPage.reportHeading": { en: "Tell us about a problem", es: "Avísenos de un problema", "zh-Hans": "告诉我们您遇到的问题" },
@@ -985,9 +985,9 @@ const SAC_STRINGS = {
   },
   "providersPage.removeHeading": { en: "Remove a listing", es: "Quitar un listado", "zh-Hans": "移除条目" },
   "providersPage.changeText": {
-    en: "Email <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a> with the name of your office, what is wrong, and a link to a page on your website that shows the right details. Every listing page also has a “Report a correction” link.",
-    es: "Escriba a <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a> con el nombre de su oficina, lo que está mal y un enlace a una página de su sitio que muestre los datos correctos. Cada página de listado tiene también un enlace para “Avisar de un error”.",
-    "zh-Hans": "请发送电子邮件至 <a href=\"mailto:cli@immimap.org\">cli@immimap.org</a>，写明机构名称、哪些信息有误，并附上贵机构网站上显示正确信息的页面链接。每个条目页面也有“报告信息错误”链接。",
+    en: "Email <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a> with the name of your office, what is wrong, and a link to a page on your website that shows the right details. Every listing page also has a “Report a correction” link.",
+    es: "Escriba a <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a> con el nombre de su oficina, lo que está mal y un enlace a una página de su sitio que muestre los datos correctos. Cada página de listado tiene también un enlace para “Avisar de un error”.",
+    "zh-Hans": "请发送电子邮件至 <a class=\"contact-email\" href=\"mailto:cli@immimap.org\">cli@immimap.org</a>，写明机构名称、哪些信息有误，并附上贵机构网站上显示正确信息的页面链接。每个条目页面也有“报告信息错误”链接。",
     note: "Contains HTML. Keep the tags."
   },
   "providersPage.addHeading": { en: "Ask to be added", es: "Pedir que lo agreguemos", "zh-Hans": "申请收录" },

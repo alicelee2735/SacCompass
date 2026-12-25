@@ -1,11 +1,13 @@
 # SacCompass
 
-Immigration legal help and community help in Greater Sacramento, in English and Simplified Chinese.
+Immigration legal help and community help in Greater Sacramento, in English, Spanish and Simplified Chinese.
 
 SacCompass is a plain static website: HTML, CSS and browser JavaScript, with provider data in JSON. There is no build step and nothing to install.
 
 - `site/` is the website that Vercel publishes. See [site/README.md](site/README.md) for how it is organized and how to edit providers.
-- `tools/` holds private helpers that are not published: the review page, the browser tests and the Chinese translation review export.
+- `tools/` holds private helpers that are not published: the review page, the browser tests, the translation review export, and the script that turns on search engines.
+- `launch/` holds the launch plan, emails, flyer and web address advice. It is not published.
+- `PROGRESS.md` says what is done, what is next and what needs a person. `REVIEW.md` is the listing checklist, `MONTHLY-UPDATE.md` the Visa Bulletin steps, `LEGAL-REVIEW.md` the questions for an attorney.
 - `vercel.json` sets the published folder, redirects from old ImmiMap addresses, and security headers.
 
 ## Run locally
