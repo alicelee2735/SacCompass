@@ -46,7 +46,7 @@ service.Work Visas,"home, directory, provider",Work visas,工作签证与职业�
 serviceDescription.Citizenship,home,Becoming a U.S. citizen,成为美国公民,,,
 serviceDescription.Family,home,Getting permanent residence through a family member,通过家庭成员获得永久居民身份,,,
 serviceDescription.Asylum,home,Protection if you are fleeing persecution,如果您为逃避迫害而离开本国，可寻求保护,,,
-serviceDescription.DACA,home,First-time and renewal applications,首次申请和续期申请,,,
+serviceDescription.DACA,home,Renewals. USCIS accepts first-time requests but is not processing them.,续期申请。USCIS 接收首次申请，但目前不予处理。,,,
 serviceDescription.Removal Defense,home,Help if you are in deportation proceedings or detained,如果您正面临驱逐出境程序或被拘留，可在此获得帮助,,,
 serviceDescription.Humanitarian Relief,home,"Other legal protections, such as for some crime victims",其他法律保护，例如针对某些犯罪受害者的保护,,,
 serviceDescription.Work Visas,home,Visas and green cards through a job or employer,通过工作或雇主申请签证和绿卡,,,
