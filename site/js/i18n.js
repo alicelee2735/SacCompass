@@ -354,7 +354,7 @@ const SAC_STRINGS = {
   "directory.languageNote": {
     en: "Some offices do not list the languages they offer. Contact them to ask whether language assistance is available.",
     es: "Algunas oficinas no indican los idiomas que ofrecen. Comuníquese con ellas para preguntar si ofrecen asistencia en su idioma.",
-    "zh-Hans": "部分机构未列出其提供服务的语言。请联系机构，询问是否提供语言协助。"
+    "zh-Hans": "部分机构未列出其提供服务的语言。请联系机构，询问是否能提供语言方面的协助。"
   },
   "directory.emptyHint": { en: "You can try one of these:", es: "Puede probar una de estas opciones:", "zh-Hans": "您可以试试：" },
   "directory.pagination": { en: "Pagination", es: "Páginas", "zh-Hans": "分页" },
