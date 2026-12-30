@@ -668,9 +668,9 @@ const SAC_STRINGS = {
   },
   "about.whoHeading": { en: "Who runs SacCompass", es: "Quién está a cargo de SacCompass", "zh-Hans": "谁在运营沙城指南针" },
   "about.whoText": {
-    en: "SacCompass is an independent, student-led community resource project created to help immigrants and their families find reliable services in the Sacramento region.",
-    es: "SacCompass es un proyecto comunitario independiente, dirigido por estudiantes, creado para ayudar a los inmigrantes y a sus familias a encontrar servicios confiables en la región de Sacramento.",
-    "zh-Hans": "沙城指南针是一个由学生主导的独立社区资源项目，旨在帮助移民及其家人在萨克拉门托地区找到可靠的服务。"
+    en: "SacCompass is an independent, student-led community resource project created to help immigrants and their families find services in the Sacramento region.",
+    es: "SacCompass es un proyecto comunitario independiente, dirigido por estudiantes, creado para ayudar a los inmigrantes y a sus familias a encontrar servicios en la región de Sacramento.",
+    "zh-Hans": "沙城指南针是一个由学生主导的独立社区资源项目，旨在帮助移民及其家人在萨克拉门托地区寻找服务。"
   },
   "about.howHeading": { en: "How we list providers", es: "Cómo elegimos los listados", "zh-Hans": "我们如何收录服务机构" },
   "about.howIntro": {

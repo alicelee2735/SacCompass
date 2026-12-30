@@ -339,7 +339,7 @@ about.community,about.html,"It also lists community help groups. They help with 
 about.counties,about.html,"It covers seven counties: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, and Nevada.",名录覆盖七个县：萨克拉门托县、Placer County、Yolo County、El Dorado County、Sutter County、Yuba County 和 Nevada County。,,,
 about.search,about.html,"You can search for help by service, cost, language, and county. You can also check this month's Visa Bulletin dates.",您可以按服务内容、费用、语言和县来搜索帮助，也可以查看本月排期公告板上的日期。,,,
 about.whoHeading,about.html,Who runs SacCompass,谁在运营沙城指南针,,,
-about.whoText,about.html,"SacCompass is an independent, student-led community resource project created to help immigrants and their families find reliable services in the Sacramento region.",沙城指南针是一个由学生主导的独立社区资源项目，旨在帮助移民及其家人在萨克拉门托地区找到可靠的服务。,,,
+about.whoText,about.html,"SacCompass is an independent, student-led community resource project created to help immigrants and their families find services in the Sacramento region.",沙城指南针是一个由学生主导的独立社区资源项目，旨在帮助移民及其家人在萨克拉门托地区寻找服务。,,,
 about.howHeading,about.html,How we list providers,我们如何收录服务机构,,,
 about.howIntro,about.html,We check each provider's own website. We also check official sources:,我们会查看每家机构自己的网站，也会核对以下官方来源：,,,
 about.stateBarSource,about.html,"the <a id=""link-state-bar"" href=""https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch"">State Bar of California attorney search</a>, for licensed attorneys","<a id=""link-state-bar"" href=""https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch"">加州律师协会律师查询</a>：用于核实持牌律师",Contains HTML. Keep the <a> tag and its id.,,
