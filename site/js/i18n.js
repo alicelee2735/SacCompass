@@ -125,7 +125,7 @@ const SAC_STRINGS = {
   "serviceDescription.Citizenship": { en: "Becoming a U.S. citizen", es: "Hacerse ciudadano de EE. UU.", "zh-Hans": "成为美国公民" },
   "serviceDescription.Family": { en: "Getting permanent residence through a family member", es: "Obtener la residencia permanente por medio de un familiar", "zh-Hans": "通过家庭成员获得永久居民身份" },
   "serviceDescription.Asylum": { en: "Protection if you are fleeing persecution", es: "Protección si usted huye de la persecución", "zh-Hans": "如果您为逃避迫害而离开本国，可寻求保护" },
-  "serviceDescription.DACA": { en: "First-time and renewal applications", es: "Solicitudes por primera vez y renovaciones", "zh-Hans": "首次申请和续期申请" },
+  "serviceDescription.DACA": { en: "Renewals. USCIS accepts first-time requests but is not processing them.", es: "Renovaciones. USCIS recibe solicitudes por primera vez, pero no las está procesando.", "zh-Hans": "续期申请。USCIS 接收首次申请，但目前不予处理。" },
   "serviceDescription.Removal Defense": { en: "Help if you are in deportation proceedings or detained", es: "Ayuda si está en proceso de deportación o detenido", "zh-Hans": "如果您正面临驱逐出境程序或被拘留，可在此获得帮助" },
   "serviceDescription.Humanitarian Relief": { en: "Other legal protections, such as for some crime victims", es: "Otras protecciones legales, por ejemplo para algunas víctimas de delitos", "zh-Hans": "其他法律保护，例如针对某些犯罪受害者的保护" },
   "serviceDescription.Work Visas": { en: "Visas and green cards through a job or employer", es: "Visas y tarjetas verdes por medio de un trabajo o empleador", "zh-Hans": "通过工作或雇主申请签证和绿卡" },

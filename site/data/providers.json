@@ -44,7 +44,7 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://asianresources.org/about/",
       "website": "https://asianresources.org/",
       "phone": "916-454-1892",
@@ -58,9 +58,7 @@
         "Citizenship"
       ],
       "cost": null,
-      "languages": [
-        "English"
-      ],
+      "languages": null,
       "serviceAreaNote": "Refugee, immigrant, and limited-English communities in Sacramento.",
       "description": null,
       "eligibility": null,
@@ -74,7 +72,7 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://ca.cair.com/sacval/immigration-services",
       "website": "https://ca.cair.com/sacval/immigration-services",
       "phone": "916-441-6269",
@@ -91,9 +89,7 @@
         "Humanitarian Relief"
       ],
       "cost": "low_cost",
-      "languages": [
-        "English"
-      ],
+      "languages": null,
       "serviceAreaNote": "Muslim and immigrant communities across the Sacramento Valley and Central California.",
       "description": null,
       "eligibility": null,
@@ -107,7 +103,7 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://calimm.org/",
       "website": "https://calimm.org/",
       "phone": "916-241-3355",
@@ -121,9 +117,7 @@
         "Removal Defense"
       ],
       "cost": "free",
-      "languages": [
-        "English"
-      ],
+      "languages": null,
       "serviceAreaNote": "Low-income immigrants across California, with a Sacramento-area hub.",
       "description": null,
       "eligibility": null,
@@ -137,7 +131,7 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.crlaf.org/immigration-law",
       "website": "https://www.crlaf.org/",
       "phone": "916-446-7904",
@@ -155,12 +149,10 @@
         "Removal Defense",
         "Humanitarian Relief"
       ],
-      "cost": null,
-      "languages": [
-        "English"
-      ],
+      "cost": "free",
+      "languages": null,
       "serviceAreaNote": "Farmworkers, low-income immigrants, and rural residents across Northern California.",
-      "description": null,
+      "description": "Free help with citizenship, family petitions, DACA, and U visa, T visa and VAWA cases. Its site lists asylum help for children who came without a parent (unaccompanied minors). Deportation defense consultations are one day a month, by appointment only: call 916-446-7901 and leave a message.",
       "eligibility": "Household income under 125% of the federal poverty guidelines.",
       "reviewNote": null,
       "helpType": "legal"
@@ -172,7 +164,7 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.rescue.org/norcalimmigration",
       "website": "https://www.rescue.org/united-states/sacramento-ca",
       "phone": "916-482-0120",
@@ -196,7 +188,7 @@
         "Pashto"
       ],
       "serviceAreaNote": "Refugees, asylees, and immigrants across the greater Sacramento region.",
-      "description": "Help with citizenship, green cards, family petitions and work permits. The site lists walk-in consultations on Wednesdays, 11 a.m. to 4 p.m. Call first to check.",
+      "description": "Low-cost help with citizenship, green cards, family petitions and work permits. DACA help is for renewals. Call first: the walk-in hours on its site are from 2024 and may have changed.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "legal"
@@ -208,7 +200,7 @@
       "importedType": "Law Firm",
       "providerType": "licensed_attorney",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://kiloimmigration.com/contact/",
       "website": "https://kiloimmigration.com/",
       "phone": "916-306-1103",
@@ -226,9 +218,7 @@
         "Work Visas"
       ],
       "cost": "paid",
-      "languages": [
-        "English"
-      ],
+      "languages": null,
       "serviceAreaNote": "Immigrant communities in Sacramento and surrounding counties.",
       "description": null,
       "eligibility": null,
@@ -280,7 +270,7 @@
       "importedType": "NGO",
       "providerType": "licensed_attorney",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://lsnc.net/what-we-do",
       "website": "https://lsnc.net/office/sacramento",
       "phone": "916-551-2150",
@@ -294,9 +284,7 @@
         "Citizenship"
       ],
       "cost": "free",
-      "languages": [
-        "English"
-      ],
+      "languages": null,
       "serviceAreaNote": "Low-income Sacramento County residents below federal poverty guidelines.",
       "description": "Free civil legal help for low-income residents, including naturalization petitions, housing and public benefits such as CalFresh and Medi-Cal.",
       "eligibility": "Low-income residents of Sacramento County.",
@@ -347,7 +335,7 @@
       "importedType": "NGO",
       "providerType": "licensed_attorney",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.pacific.edu/law/legal-clinics/community-legal-services",
       "website": "https://www.pacific.edu/law/legal-clinics/immigration-law-clinic",
       "phone": "916-340-6080",
@@ -364,9 +352,7 @@
         "Humanitarian Relief"
       ],
       "cost": "free",
-      "languages": [
-        "English"
-      ],
+      "languages": null,
       "serviceAreaNote": "Low-income non-citizens residing in Sacramento County.",
       "description": null,
       "eligibility": "People with low to modest income who live in Sacramento County. Request help by phone; no walk-ins.",
@@ -452,7 +438,7 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://openingdoorsinc.org/programs/defending-immigrants/",
       "website": "https://openingdoorsinc.org/",
       "phone": "916-492-2591",
@@ -471,9 +457,7 @@
         "Humanitarian Relief"
       ],
       "cost": "free",
-      "languages": [
-        "English"
-      ],
+      "languages": null,
       "serviceAreaNote": "Greater Sacramento area, including Sacramento, Placer, Yolo, and Sutter counties.",
       "description": null,
       "eligibility": null,
@@ -487,7 +471,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.redacenter.org/pages/social-services",
       "website": "https://www.redacenter.org/",
       "phone": "916-500-4299",
@@ -528,7 +512,7 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.sacramentofoodbank.org/immigration",
       "website": "https://www.sacramentofoodbank.org/immigration",
       "phone": "916-313-7604",
@@ -551,7 +535,7 @@
         "Spanish"
       ],
       "serviceAreaNote": "Low-income individuals throughout Sacramento County and surrounding areas.",
-      "description": "Help with citizenship, family petitions, DACA and humanitarian relief. Representation in immigration court is for children only. On the DOJ roster, its recognition is listed under Catholic Charities of Sacramento, Inc. at the same address.",
+      "description": "Help with citizenship, family petitions, DACA renewals only, and humanitarian relief. In immigration court it represents children only, not adults. It does not file asylum applications. To ask for a consultation, use the online form or leave a voicemail. You cannot book in person, and a consultation is not guaranteed. On the DOJ roster, its recognition is listed under Catholic Charities of Sacramento, Inc. at the same address.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "legal"
@@ -634,10 +618,10 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://worldrelief.org/sacramento/for-clients/ils/",
       "website": "https://worldrelief.org/sacramento",
-      "phone": "916-978-2650",
+      "phone": "916-707-5038",
       "address": "2233 Watt Avenue, Suite 360, Sacramento, CA 95825",
       "city": "Sacramento",
       "state": "CA",
@@ -650,7 +634,7 @@
         "DACA",
         "Humanitarian Relief"
       ],
-      "cost": null,
+      "cost": "low_cost",
       "languages": [
         "English",
         "Spanish",
@@ -660,7 +644,7 @@
         "Ukrainian"
       ],
       "serviceAreaNote": "Immigrants in Sacramento, Placer, Yolo, Solano, and Sutter counties.",
-      "description": null,
+      "description": "Low-cost help with citizenship, green cards, family petitions, TPS, U visa, T visa and VAWA cases. DACA help is for renewals. By appointment only: call this number or book on its site. It cannot help people who are in immigration detention or in deportation court, and it does not file asylum applications. Main office: 916-978-2650.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "legal"
@@ -672,7 +656,7 @@
       "importedType": "Law Firm",
       "providerType": "licensed_attorney",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.yasrebilaw.com/contact/",
       "website": "https://www.yasrebilaw.com/",
       "phone": "916-226-9889",
@@ -686,8 +670,7 @@
         "Citizenship",
         "Family",
         "Asylum",
-        "Removal Defense",
-        "Work Visas"
+        "Removal Defense"
       ],
       "cost": "paid",
       "languages": [
@@ -712,7 +695,7 @@
       "importedType": "Law Firm",
       "providerType": "licensed_attorney",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.yasrebilaw.com/contact/",
       "website": "https://www.yasrebilaw.com/",
       "phone": "916-668-4968",
@@ -726,8 +709,7 @@
         "Citizenship",
         "Family",
         "Asylum",
-        "Removal Defense",
-        "Work Visas"
+        "Removal Defense"
       ],
       "cost": "paid",
       "languages": [
@@ -752,7 +734,7 @@
       "importedType": "NGO",
       "providerType": "doj_recognized_org",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.ccyoso.org/immigration-legal-services",
       "website": "https://www.ccyoso.org/",
       "phone": "530-214-4081",
@@ -771,7 +753,7 @@
       "cost": "low_cost",
       "languages": null,
       "serviceAreaNote": "Solano, Yolo and surrounding counties.",
-      "description": "Free and low-cost help with citizenship, family petitions, work permits, DACA renewals, and U visa, T visa and VAWA cases. The site lists free walk-in consultations on Wednesdays in Woodland. Call first to check.",
+      "description": "Free and low-cost help with citizenship, family petitions, work permits, and U visa, T visa and VAWA cases. DACA help is for renewals. The site lists free walk-in consultations on Wednesdays in Woodland. Call or text first to check.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "legal"
@@ -809,7 +791,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://lsnc.net/node/77",
       "website": "https://lsnc.net/node/77",
       "phone": "530-662-1065",
@@ -821,8 +803,7 @@
       "lng": -121.772362,
       "services": [
         "Housing",
-        "Health",
-        "Referrals"
+        "Health"
       ],
       "cost": null,
       "languages": null,
@@ -839,7 +820,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://lsnc.net/node/23",
       "website": "https://lsnc.net/node/23",
       "phone": "530-823-7560",
@@ -851,14 +832,13 @@
       "lng": -121.070168,
       "services": [
         "Housing",
-        "Health",
-        "Referrals"
+        "Health"
       ],
       "cost": null,
       "languages": null,
       "serviceAreaNote": "Amador, Calaveras, El Dorado, Nevada, Placer and Sierra counties.",
       "description": "Lawyers for everyday civil problems such as housing and public benefits. Its Auburn page does not mention immigration help. Toll-free: 800-660-6107.",
-      "eligibility": null,
+      "eligibility": "Low-income residents of Amador, Calaveras, El Dorado, Nevada, Placer and Sierra counties.",
       "reviewNote": null,
       "helpType": "community"
     },
@@ -869,7 +849,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://lfcd.org/our_location/sacramento-county/",
       "website": "https://lfcd.org/",
       "phone": "916-393-7501",
@@ -910,7 +890,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://egace.egusd.net/Classes/Academics/English-as-a-Second-Language-ESL/index.html",
       "website": "https://egace.egusd.net/",
       "phone": "916-686-7717",
@@ -938,7 +918,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.tras.edu/ESL/ESL-Classes/index.html",
       "website": "https://www.tras.edu/",
       "phone": "916-566-2785",
@@ -966,7 +946,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.rivercityfoodbank.org/",
       "website": "https://www.rivercityfoodbank.org/",
       "phone": "916-446-2627",
@@ -994,7 +974,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.mas-ssf.org/about-us",
       "website": "https://www.mas-ssf.org/",
       "phone": "916-486-8626",
@@ -1011,6 +991,7 @@
       ],
       "cost": null,
       "languages": [
+        "English",
         "Arabic",
         "Dari",
         "Farsi",
@@ -1059,7 +1040,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.thefccp.org/",
       "website": "https://www.thefccp.org/",
       "phone": "916-361-8684",
@@ -1125,8 +1106,8 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
-      "sourceUrl": "https://www.seta.net/what-we-do/",
+      "lastVerified": "2026-12-29",
+      "sourceUrl": "https://seta.net/?p=4855",
       "website": "https://seta.net/",
       "phone": "916-263-1661",
       "address": null,
@@ -1144,8 +1125,8 @@
       "cost": null,
       "languages": null,
       "serviceAreaNote": "Sacramento County.",
-      "description": "A public agency program that connects refugees with job help and English classes through local partners.",
-      "eligibility": "Refugees in Sacramento County who have been in the United States less than five years.",
+      "description": "A public agency program that connects refugees with job help, English classes and, for older refugees, cultural orientation through local partners.",
+      "eligibility": "Sacramento County residents, 16 or older, who have been in the United States less than five years and are not full-time in primary or secondary school. For refugees, asylees, Special Immigrant Visa (SIV) holders, Cuban and Haitian entrants, certified trafficking victims, and Amerasians.",
       "reviewNote": null,
       "helpType": "community"
     },
@@ -1156,7 +1137,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://rosevilleadult.rjuhsd.us/academics/academics/english-as-a-second-language",
       "website": "https://rosevilleadult.rjuhsd.us/",
       "phone": "916-782-3952",
@@ -1172,7 +1153,7 @@
       "cost": "free",
       "languages": null,
       "serviceAreaNote": null,
-      "description": "Free English (ESL) classes for adults. You take a placement test before you start.",
+      "description": "Free English (ESL) classes for adults. You take a placement test and go to four orientation classes before you start.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "community"
@@ -1184,7 +1165,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://sites.google.com/puhsd.k12.ca.us/placeronline/programs/esl-english-as-a-second-language",
       "website": "https://sites.google.com/puhsd.k12.ca.us/placeronline/",
       "phone": "530-885-8585",
@@ -1212,7 +1193,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.lighthousefrc.org/",
       "website": "https://www.lighthousefrc.org/",
       "phone": "916-645-3300",
@@ -1246,10 +1227,10 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.latinoleadershipcouncil.org/",
       "website": "https://www.latinoleadershipcouncil.org/",
-      "phone": null,
+      "phone": "530-320-5353",
       "address": "2945 Bell Road, Suite 274, Auburn, CA 95603",
       "city": "Auburn",
       "state": "CA",
@@ -1267,8 +1248,8 @@
         "English",
         "Spanish"
       ],
-      "serviceAreaNote": "Placer County.",
-      "description": "Helps Latino families find health care, school support and youth programs. Use the website to get in touch; no phone number was found on it.",
+      "serviceAreaNote": "Placer County and northern Sacramento area.",
+      "description": "Helps Latino families find health care, school support and youth programs. The phone number is its referral line.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "community"
@@ -1280,7 +1261,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://adulted.wjusd.org/Programs/ESL---English-as-a-Second-Language/index.html",
       "website": "https://adulted.wjusd.org/",
       "phone": "530-662-0798",
@@ -1296,7 +1277,7 @@
       "cost": "free",
       "languages": null,
       "serviceAreaNote": null,
-      "description": "Free English (ESL) classes for people 18 and older, and a citizenship preparation class.",
+      "description": "Free English (ESL) classes for people 18 and older, and a citizenship preparation class. For English classes, you sign up for an in-person orientation and take a placement test first.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "community"
@@ -1308,7 +1289,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.yolokids.org/west-sacramento-family-resource-center/",
       "website": "https://www.yolokids.org/",
       "phone": "916-572-0560",
@@ -1373,7 +1354,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://sltfrc.org/",
       "website": "https://sltfrc.org/",
       "phone": "530-542-0740",
@@ -1394,8 +1375,8 @@
         "English",
         "Spanish"
       ],
-      "serviceAreaNote": null,
-      "description": "Bilingual counseling, parent groups, English classes with Lake Tahoe Community College, and help finding health care, jobs and benefits.",
+      "serviceAreaNote": "Latino and low-income communities in the South Lake Tahoe area.",
+      "description": "Bilingual counseling, parent groups, free English classes with Lake Tahoe Community College, and help finding health care, jobs and benefits.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "community"
@@ -1435,7 +1416,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://aded.edcoe.org/Programs/English-as-a-Second-Language-ESL/index.html",
       "website": "https://aded.edcoe.org/",
       "phone": "530-295-2239",
@@ -1449,10 +1430,10 @@
         "Education",
         "Jobs"
       ],
-      "cost": "free",
+      "cost": null,
       "languages": null,
       "serviceAreaNote": null,
-      "description": "Free adult classes, including English (ESL) and job training. Call for class times.",
+      "description": "Free English (ESL) classes for people 18 and older. It also has job training, which can cost money: ask about the price. Call for class times.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "community"
@@ -1464,7 +1445,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://www.suttercountyadulted.org/PROGRAMS/English-as-a-Second-Language-ESL/index.html",
       "website": "https://www.suttercountyadulted.org/",
       "phone": "530-822-5120",
@@ -1481,7 +1462,7 @@
       "cost": null,
       "languages": null,
       "serviceAreaNote": null,
-      "description": "English (ESL) classes from beginning to advanced for people 18 and older, and English for work.",
+      "description": "English (ESL) classes from beginning to advanced for people 18 and older, and English for work. Its site says its basic classes, including English, are free. Job training courses have a fee.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "community"
@@ -1493,7 +1474,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://pickpeach.org/location/peach-tree-yuba-city/",
       "website": "https://pickpeach.org/",
       "phone": "530-749-3242",
@@ -1516,7 +1497,7 @@
         "Bengali"
       ],
       "serviceAreaNote": null,
-      "description": "Medical, dental and mental health care, with fees based on income. Languages are those its care providers speak.",
+      "description": "Medical, dental and mental health care. Patients without insurance can ask about lower fees based on income. Languages are those its care providers speak.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "community"
@@ -1528,7 +1509,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://adulted.mjusd.com/About-Us/About-Us/index.html",
       "website": "https://adulted.mjusd.com/",
       "phone": "530-740-6420",
@@ -1556,7 +1537,7 @@
       "importedType": "NGO",
       "providerType": "community",
       "reviewed": true,
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-29",
       "sourceUrl": "https://adulted.njuhsd.com/Classes/Free-Classes/English-Language-Learners/index.html",
       "website": "https://adulted.njuhsd.com/",
       "phone": "530-477-1225",
@@ -1572,7 +1553,7 @@
       "cost": "free",
       "languages": null,
       "serviceAreaNote": null,
-      "description": "Free drop-in English classes for all levels at the Nevada Union campus. Call for the room and to register.",
+      "description": "Free drop-in English classes for all levels at the Nevada Union campus. Call for the room and to register. The school district lists another number for adult education: 530-271-2819.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "community"
