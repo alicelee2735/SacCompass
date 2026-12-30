@@ -16,6 +16,7 @@
   const pagination = document.getElementById("pagination");
   const mapPanel = document.getElementById("map-panel");
   const countyNote = document.getElementById("county-note");
+  const languageNote = document.getElementById("language-note");
   const relaxList = document.getElementById("relax-list");
   const mapNote = document.getElementById("map-note");
   const originalNote = document.getElementById("results-original-note");
@@ -488,6 +489,8 @@
     resultsStatus.textContent = countSentence(page);
     resultsError.hidden = true;
     emptyState.hidden = matchingProviders.length > 0;
+    // Offices with no language listed never match a language filter, so say that they exist.
+    languageNote.hidden = matchingProviders.length > 0 || state.filters.lang.length === 0;
     resultsList.hidden = matchingProviders.length === 0;
     resultsList.replaceChildren();
     page.items.forEach(function (provider) {

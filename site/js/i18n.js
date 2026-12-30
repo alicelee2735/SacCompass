@@ -351,6 +351,11 @@ const SAC_STRINGS = {
   "directory.resetMap": { en: "Reset map view", es: "Restablecer el mapa", "zh-Hans": "重置地图视图" },
   "directory.loadError": { en: "We couldn't load the provider list. Please refresh the page.", es: "No pudimos cargar la lista de proveedores. Vuelva a cargar la página.", "zh-Hans": "无法加载服务机构列表，请刷新页面。" },
   "directory.emptyTitle": { en: "No providers match these filters.", es: "Ningún proveedor coincide con estos filtros.", "zh-Hans": "没有符合这些筛选条件的服务机构。" },
+  "directory.languageNote": {
+    en: "Some offices do not list the languages they offer. Contact them to ask whether language assistance is available.",
+    es: "Algunas oficinas no indican los idiomas que ofrecen. Comuníquese con ellas para preguntar si ofrecen asistencia en su idioma.",
+    "zh-Hans": "部分机构未列出其提供服务的语言。请联系机构，询问是否提供语言协助。"
+  },
   "directory.emptyHint": { en: "You can try one of these:", es: "Puede probar una de estas opciones:", "zh-Hans": "您可以试试：" },
   "directory.pagination": { en: "Pagination", es: "Páginas", "zh-Hans": "分页" },
   "directory.mapMissing": { en: "Not on the map because no address is public: {count}.", es: "No están en el mapa porque no tienen dirección pública: {count}.", "zh-Hans": "未在地图上显示（没有公开地址）：{count} 家。" },

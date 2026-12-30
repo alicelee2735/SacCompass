@@ -200,6 +200,7 @@ directory.mapFallback,directory.html,The map could not be loaded. Use the list b
 directory.resetMap,directory.html,Reset map view,重置地图视图,,,
 directory.loadError,directory.html,We couldn't load the provider list. Please refresh the page.,无法加载服务机构列表，请刷新页面。,,,
 directory.emptyTitle,directory.html,No providers match these filters.,没有符合这些筛选条件的服务机构。,,,
+directory.languageNote,directory.html,Some offices do not list the languages they offer. Contact them to ask whether language assistance is available.,部分机构未列出其提供服务的语言。请联系机构，询问是否提供语言协助。,,,
 directory.emptyHint,directory.html,You can try one of these:,您可以试试：,,,
 directory.pagination,directory.html,Pagination,分页,,,
 directory.mapMissing,directory.html,Not on the map because no address is public: {count}.,未在地图上显示（没有公开地址）：{count} 家。,,,

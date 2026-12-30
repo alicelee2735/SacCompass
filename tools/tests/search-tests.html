@@ -190,6 +190,41 @@
         assert("pressing it shows results", nothing.contentDocument.querySelectorAll("#provider-results li").length > 0);
         nothing.remove();
 
+        // The language note: only when a language filter is on and nothing matches.
+        const languageNotes = {
+          "en": "Some offices do not list the languages they offer. Contact them to ask whether language assistance is available.",
+          "es": "Algunas oficinas no indican los idiomas que ofrecen. Comuníquese con ellas para preguntar si ofrecen asistencia en su idioma.",
+          "zh-Hans": "部分机构未列出其提供服务的语言。请联系机构，询问是否提供语言协助。"
+        };
+        for (const hl of Object.keys(languageNotes)) {
+          const noMatch = await loadFrame("../../site/directory.html?hl=" + hl + "&q=zzzzqqq&lang=Spanish", listReady);
+          const noMatchDoc = noMatch.contentDocument;
+          const note = noMatchDoc.getElementById("language-note");
+          assert("a language filter with no results shows the language note (" + hl + ")",
+            note.getClientRects().length > 0 && note.textContent.trim() === languageNotes[hl]);
+          assert("the usual no-results message is still there (" + hl + ")",
+            noMatchDoc.querySelector('[data-i18n="directory.emptyTitle"]').getClientRects().length > 0 &&
+            noMatchDoc.querySelectorAll("#relax-list button").length > 0);
+          if (hl === "en") {
+            noMatchDoc.querySelector("#relax-list button").click();
+            assert("the language note goes away when results come back",
+              noMatchDoc.querySelectorAll("#provider-results li").length > 0 && note.getClientRects().length === 0);
+          }
+          noMatch.remove();
+        }
+
+        const noLanguage = await loadFrame("../../site/directory.html?hl=en&q=zzzzqqq", listReady);
+        assert("no results without a language filter: no language note",
+          !noLanguage.contentDocument.getElementById("empty-state").hidden &&
+          noLanguage.contentDocument.getElementById("language-note").getClientRects().length === 0);
+        noLanguage.remove();
+
+        const someSpanish = await loadFrame("../../site/directory.html?hl=en&lang=Spanish", listReady);
+        assert("a language filter with results: no language note",
+          someSpanish.contentDocument.querySelectorAll("#provider-results li").length > 0 &&
+          someSpanish.contentDocument.getElementById("language-note").getClientRects().length === 0);
+        someSpanish.remove();
+
         const county = await loadFrame("../../site/directory.html?hl=en&county=Yuba", listReady);
         assert("a county without a legal office says so and links to other help",
           !county.contentDocument.getElementById("county-note").hidden &&
