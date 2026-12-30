@@ -275,7 +275,8 @@
       const subject = encodeURIComponent(t("provider.correctionSubject", { name: provider.name }));
       const report = element("a", "provider-report-link", t("provider.reportCorrection"));
       report.href = "mailto:" + SAC_CONFIG.CONTACT_EMAIL + "?subject=" + subject;
-      checking.appendChild(report);
+      // The address as plain text too, so people without an email app can copy it.
+      checking.append(report, " ", element("span", "provider-report-link", "(" + SAC_CONFIG.CONTACT_EMAIL + ")"));
     }
 
     content.appendChild(addPrintButton());
