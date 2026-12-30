@@ -666,6 +666,12 @@ const SAC_STRINGS = {
     es: "Puede buscar ayuda por servicio, costo, idioma y condado. También puede consultar las fechas del Boletín de Visas de este mes.",
     "zh-Hans": "您可以按服务内容、费用、语言和县来搜索帮助，也可以查看本月排期公告板上的日期。"
   },
+  "about.whoHeading": { en: "Who runs SacCompass", es: "Quién está a cargo de SacCompass", "zh-Hans": "谁在运营沙城指南针" },
+  "about.whoText": {
+    en: "SacCompass is an independent, student-led community resource project created to help immigrants and their families find reliable services in the Sacramento region.",
+    es: "SacCompass es un proyecto comunitario independiente, dirigido por estudiantes, creado para ayudar a los inmigrantes y a sus familias a encontrar servicios confiables en la región de Sacramento.",
+    "zh-Hans": "沙城指南针是一个由学生主导的独立社区资源项目，旨在帮助移民及其家人在萨克拉门托地区找到可靠的服务。"
+  },
   "about.howHeading": { en: "How we list providers", es: "Cómo elegimos los listados", "zh-Hans": "我们如何收录服务机构" },
   "about.howIntro": {
     en: "We check each provider's own website. We also check official sources:",

@@ -117,6 +117,14 @@
           await until(function () { return one("#provider-content a"); });
           assert(language + " provider has a Call button", visible(one('a[href="tel:+19164922591"]')));
           assert(language + " provider title has its name", doc().title.includes("Opening Doors"));
+          assert(language + " provider shows the correction email as text", visible(one("span.provider-report-link")) &&
+            one("span.provider-report-link").textContent.includes(frame.contentWindow.eval("SAC_CONFIG").CONTACT_EMAIL));
+
+          // About: says who runs the site.
+          await open(withLanguage("about.html", language));
+          await until(function () { return one("#site-footer a"); });
+          assert(language + " About says who runs the site",
+            one('[data-i18n="about.whoText"]').textContent.includes({ en: "student-led", es: "dirigido por estudiantes", "zh-Hans": "由学生主导" }[language]));
 
           // Visa Bulletin: a date gives an answer, and both charts open.
           await open(withLanguage("visa-bulletin.html", language));
