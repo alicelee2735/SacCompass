@@ -200,6 +200,7 @@ directory.mapFallback,directory.html,The map could not be loaded. Use the list b
 directory.resetMap,directory.html,Reset map view,Restablecer el mapa,,,
 directory.loadError,directory.html,We couldn't load the provider list. Please refresh the page.,No pudimos cargar la lista de proveedores. Vuelva a cargar la página.,,,
 directory.emptyTitle,directory.html,No providers match these filters.,Ningún proveedor coincide con estos filtros.,,,
+directory.languageNote,directory.html,Some offices do not list the languages they offer. Contact them to ask whether language assistance is available.,Algunas oficinas no indican los idiomas que ofrecen. Comuníquese con ellas para preguntar si ofrecen asistencia en su idioma.,,,
 directory.emptyHint,directory.html,You can try one of these:,Puede probar una de estas opciones:,,,
 directory.pagination,directory.html,Pagination,Páginas,,,
 directory.mapMissing,directory.html,Not on the map because no address is public: {count}.,No están en el mapa porque no tienen dirección pública: {count}.,,,
